@@ -65,7 +65,7 @@
 \begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=3pt,left=2pt,right=2pt,top=6pt,bottom=6pt,halign=center]
 \color{white}
 {\Large\bfseries Lab 2: Đánh giá các mô hình OCR và VLM gọn nhẹ trên ảnh tài liệu bị che khuất}\\[3pt]
-Nguyễn Thắng Hữu -- 24122003 \quad|\quad GitHub: \href{https://github.com/tshuu2006-AI/oprb-ocr-vlm-benchmark}{\color{white}\underline{\texttt{https://github.com/tshuu2006-AI/oprb-ocr-vlm-benchmark}}}
+Nguyễn Thắng Hữu -- 24122003 -- \href{https://github.com/tshuu2006-AI/oprb-ocr-vlm-benchmark}{\color{white}\underline{Github}}
 \end{tcolorbox}
 \vspace{-2pt}
 
@@ -256,7 +256,7 @@ tiền huấn luyện.
 CPU và GPU không cùng chi phí nên đánh đổi xét trong từng nhóm: EasyOCR bị PP-OCRv5 vượt cả tốc độ lẫn độ chính xác; Qwen chính
 xác hơn Florence-2 nhiều nhưng chậm hơn khoảng \vQwenFlorRatio{} lần. Để so sánh công bằng, báo cáo đo lại trên cùng phần cứng
 (\vTN{} trang đầu, 1 GPU T4, batch 1, từng mô hình lần lượt; Tesseract: 1 nhân CPU); F1 gần như trùng lần chạy chính (lệch
-$\le$\vTFdiffOCR{} với OCR, $\le$\vTFdiffVLM{} với VLM). Trên GPU, OCR nhanh hơn lần chạy CPU chính \vTGpuGain{} lần (gồm $\approx$1,8 lần do bỏ tranh chấp 4 worker trên 2 nhân vật lý; Tesseract trên CPU giảm 2,30$\to$1,29\,s) và \textbf{PP-OCRv5 vừa nhanh
+$\le$\vTFdiffOCR{} với OCR, $\le$\vTFdiffVLM{} với VLM). Trên GPU, OCR nhanh hơn lần chạy CPU chính \vTGpuGain{} lần và \textbf{PP-OCRv5 vừa nhanh
 nhất vừa chính xác nhất} (\vTLatPaddle\,s/trang; docTR \vTLatDoctr, EasyOCR \vTLatEasy); Florence-2 \vTLatFlor\,s/trang (batch 8: \vLatFlor), Qwen \vTLatQwen\,s/trang, chậm hơn PP-OCRv5 khoảng \vTQwenPaddle{} lần. Kích thước không quyết định độ chính xác: PP-OCRv5 chỉ \vMBPaddle{} mà chính xác
 nhất. Ở lần chạy chính, thời gian OCR tăng theo lượng chữ ($r$ = \vCorrOCR) vì nhận dạng từng hộp, còn VLM tương quan yếu
 (Florence-2 \vCorrFlor, Qwen \vCorrQwen) do thời gian chia đều trong batch; khi đo lẻ batch 1, VLM cũng tương quan mạnh
