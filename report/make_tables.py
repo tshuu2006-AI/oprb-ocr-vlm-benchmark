@@ -270,13 +270,13 @@ if EX.exists():
         e_t, e_n = ls["text|equation"]["share_pct"], ls["nontext|equation"]["share_pct"]
         c_n = ls["nontext|caption"]["share_pct"]
         macros["LabelText"] = (
-            f"trang có vật che ở vùng chữ có nhiều công thức hơn ({pct(e_t)} nhóm text so với {pct(e_n)} số từ GT của nhóm nontext), mà công thức gần như "
+            f"các trang thuộc nhóm che vùng chữ vốn có nhiều công thức hơn ({pct(e_t)} so với {pct(e_n)} số từ GT), mà công thức gần như "
             f"không đọc được (recall {f(min(eq.values()), 2)}--{f(max(eq.values()), 2)}, so với "
-            f"{f(min(bd.values()), 2)}--{f(max(bd.values()), 2)} ở văn bản thường), còn trang có vật che ở vùng không chữ có nhiều chú thích "
+            f"{f(min(bd.values()), 2)}--{f(max(bd.values()), 2)} ở văn bản thường), còn nhóm che vùng không chữ có nhiều chú thích "
             f"hình ({pct(c_n)}), vốn dễ đọc. ")
 else:
     out["tab_occ"] = ("\\fbox{\\parbox{7.6cm}{\\centering\\footnotesize Chạy notebook \\texttt{oprb\\_97\\_report\\_extras}"
-                      " trên Kaggle, giải nén vào \\texttt{bao\\_cao/extras/} rồi chạy lại \\texttt{make\\_tables.py}.}}")
+                      " trên Kaggle, giải nén vào \\texttt{report/extras/} rồi chạy lại \\texttt{make\\_tables.py}.}}")
 exec(open(HERE / "make_text.py", encoding="utf-8").read())  # number macros, sentences, examples, Fig. 3
 out["macros"] = "\n".join("\\newcommand{\\%s}{%s}" % (k, v) for k, v in macros.items())
 

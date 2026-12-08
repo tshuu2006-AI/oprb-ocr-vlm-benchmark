@@ -2,7 +2,14 @@
 # Every number quoted in the text of bao_cao.tex comes from here (\v... macros), and the sentences whose content
 # depends on the data (ranking, region, robustness, qualitative examples) are generated, so that re-running
 # stats_vi.py + make_tables.py after new results gives a consistent report.
+import math as _math
 import re as _re
+
+
+def fceil(x, nd=3):
+    """Round up to `nd` decimal places so upper bounds with '\\le' are strictly valid."""
+    s = 10 ** nd
+    return f(_math.ceil(x * s - 1e-12) / s, nd)
 
 X = json.load(open(EX)) if EX.exists() else {}
 _DQ = HERE / "extras" / "data_quality.json"
@@ -78,7 +85,7 @@ if sig:
     _sm = [m for m in ORDER if any(x[0] == m for x in sig)]
     macros["KWText"] = ("Kruskal--Wallis chỉ có ý nghĩa ($p<0{,}05$) ở " +
                         ", ".join(f"{SHORT[m]} (theo " + " và ".join(w for mm, w, _ in sig if mm == m) + ")" for m in _sm) +
-                        f", với $\\eta^2\\le${f(max(x['eta2'] for _, _, x in sig), 3)} (hiệu ứng rất nhỏ).")
+                        f", với $\\eta^2\\le${fceil(max(x['eta2'] for _, _, x in sig), 3)} (hiệu ứng rất nhỏ).")
 else:
     macros["KWText"] = "Kruskal--Wallis không có ý nghĩa ($p\\ge0{,}05$) ở mô hình nào."
 hard = min(avg_t, key=avg_t.get)
@@ -393,8 +400,8 @@ if HAS_T:  # same-hardware timing (oprb_96)
     macros["vTQwenFlor"] = f(TM["qwen2_5_vl_3b"]["lat"] / TM["florence2"]["lat"], 0)
     _gain = [TM[m]["lat_main"] / TM[m]["lat"] for m in ORDER if fam[m] == "OCR" and TM[m]["device"] == "gpu"]
     macros["vTGpuGain"] = f"{f(min(_gain), 0)}--{f(max(_gain), 0)}"
-    macros["vTFdiffOCR"] = f(max(abs(TM[m]["f1"] - TM[m]["f1_main"]) for m in ORDER if fam[m] == "OCR"))
-    macros["vTFdiffVLM"] = f(max(abs(TM[m]["f1"] - TM[m]["f1_main"]) for m in ORDER if fam[m] == "VLM"))
+    macros["vTFdiffOCR"] = fceil(max(abs(TM[m]["f1"] - TM[m]["f1_main"]) for m in ORDER if fam[m] == "OCR"))
+    macros["vTFdiffVLM"] = fceil(max(abs(TM[m]["f1"] - TM[m]["f1_main"]) for m in ORDER if fam[m] == "VLM"))
 
 # ------------------------------------------------------------------ hidden words, pipeline revisions
 OCR_ = X.get("occlusion_recall", {})
@@ -402,7 +409,7 @@ if "qwen2_5_vl_3b|all" in OCR_:
     hq = OCR_["qwen2_5_vl_3b|all"]["hidden_recall"]
     others = [OCR_[f"{m}|all"]["hidden_recall"] for m in ORDER if m != "qwen2_5_vl_3b" and f"{m}|all" in OCR_]
     macros["vHidQwen"] = pc(100 * hq, 0)
-    macros["vHidOthers"] = pc(100 * max(others), 0)
+    macros["vHidOthers"] = fceil(100 * max(others), 1) + "\\%"
 else:
     macros["vHidQwen"], macros["vHidOthers"] = "?", "?"
 REV = X.get("revisions", {})
@@ -417,7 +424,8 @@ _fl = [m for m in ("florence2", "qwen2_5_vl_3b") if m in FL]
 macros["vFlorLoopNote"] = (
     "Bộ dừng lặp (đoạn lặp $\\ge$3 lần) được áp hậu kỳ lên output đã lưu của VLM ("
     + ", ".join(f"{SHORT[m]} cắt {n(FL[m]['cut'])} trang" for m in _fl)
-    + "), tương đương chạy trực tiếp vì giải mã tham lam, trừ thời gian. ") if _fl else ""
+    + "); do re-tokenize BPE có thể gộp ký tự lặp (vd.\\ chuỗi ``!'' thành 8 ký tự/token), "
+      "điểm cắt hậu kỳ có thể dài hơn chạy trực tiếp và không giảm thời gian đã đo. ") if _fl else ""
 macros["vLoopQwen"] = ", dừng khi lặp (hậu kỳ)" if FL.get("qwen2_5_vl_3b", {}).get("cut") else ""
 macros["vLoopFlor"] = ", dừng khi lặp (hậu kỳ)" if FL.get("florence2", {}).get("cut") else ""
 MI = X.get("model_info", {})

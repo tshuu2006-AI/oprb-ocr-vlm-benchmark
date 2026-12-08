@@ -1,5 +1,5 @@
 \newcommand{\OccText}{Chỉ 1,0\% số từ GT thực sự bị che (0,7/1,0/1,8\% ở mật độ 0,5/1/2\%); con dấu và bụi gần như không che từ nào (chữ vẫn nhìn xuyên qua), nên recall giảm tối đa khoảng 0,01. Trên những từ \emph{chỉ} nằm dưới vật che (Bảng~\ref{tab:occ}), Qwen tìm lại được 32,6\% (KTC [0,31; 0,35]), còn các mô hình khác chỉ 1,4--3,1\% (Qwen trên Sim: 38,2\%), dù prompt yêu cầu không bịa chữ: mô hình ngôn ngữ của Qwen có lẽ đoán lại từ bị che theo ngữ cảnh}
-\newcommand{\LabelText}{trang vùng chữ có nhiều công thức hơn (7,9\% so với 3,8\% số từ GT), mà công thức gần như không đọc được (recall 0,07--0,28, so với 0,41--0,89 ở văn bản thường), còn trang không chữ có nhiều chú thích hình (13,1\%), vốn dễ đọc. }
+\newcommand{\LabelText}{các trang thuộc nhóm che vùng chữ vốn có nhiều công thức hơn (7,9\% so với 3,8\% số từ GT), mà công thức gần như không đọc được (recall 0,07--0,28, so với 0,41--0,89 ở văn bản thường), còn nhóm che vùng không chữ có nhiều chú thích hình (13,1\%), vốn dễ đọc. }
 \newcommand{\vOccFullNote}{; chỉ 36/12.632 token bị che một phần}
 \newcommand{\vHidWords}{2.203}
 \newcommand{\vHidSim}{38,2\%}
@@ -163,10 +163,10 @@
 \newcommand{\vSpearmanRange}{0,38--0,96}
 \newcommand{\vTypeSpread}{0,02--0,04}
 \newcommand{\vModelRange}{0,36--0,78}
-\newcommand{\KWText}{Kruskal--Wallis chỉ có ý nghĩa ($p<0{,}05$) ở docTR (theo loại và mật độ), PP-OCRv5 (theo loại và mật độ), với $\eta^2\le$0,005 (hiệu ứng rất nhỏ).}
+\newcommand{\KWText}{Kruskal--Wallis chỉ có ý nghĩa ($p<0{,}05$) ở docTR (theo loại và mật độ), PP-OCRv5 (theo loại và mật độ), với $\eta^2\le$0,006 (hiệu ứng rất nhỏ).}
 \newcommand{\TrendText}{\emph{Con dấu} khó nhất (F1 trung bình 0,569, kém nhất ở 3/6 mô hình, CER trung vị cao nhất ở 4/6) dù gần như không che kín từ nào: có lẽ nó làm nhiễu nét chữ; \emph{Cháy trắng} dễ nhất (0,590). Mật độ 0,5\%$\to$2\% làm F1 giảm ở 5/6 mô hình (trung bình $-$0,011).}
 \newcommand{\PRText}{Precision $>$ Recall ở mọi mô hình}
-\newcommand{\RegionText}{Theo F1 gốc, vùng không chữ ngang hoặc \emph{cao} hơn ở 6/6 mô hình ($\Delta$F1 $-$0,002 đến $+$0,047), nhưng theo F1 nới lỏng 4/6 mô hình lại \emph{thấp} hơn (Tesseract, EasyOCR, Florence-2 và Qwen; $\Delta$F1\textsubscript{nl} $-$0,038 đến $+$0,021). Vậy \textbf{không có khác biệt nhất quán} giữa hai vùng: dấu của $\Delta$ phụ thuộc cách tách từ.}
+\newcommand{\RegionText}{Theo F1 gốc, vùng không chữ ngang hoặc \emph{cao} hơn ở 6/6 mô hình ($\Delta$F1 $-$0,002 đến $+$0,047), nhưng theo F1 nới lỏng 4/6 mô hình lại \emph{thấp} hơn (Tesseract, EasyOCR, Florence-2 và Qwen; $\Delta$F1\textsubscript{nl} $-$0,038 đến $+$0,021). Vậy không có khác biệt nhất quán giữa hai vùng: dấu của $\Delta$ phụ thuộc cách tách từ.}
 \newcommand{\vSkew}{2,6}
 \newcommand{\vSkewHalf}{88\%}
 \newcommand{\vSkewMax}{5,2}
@@ -206,13 +206,13 @@
 \newcommand{\vTQwenFlor}{13}
 \newcommand{\vTGpuGain}{12--54}
 \newcommand{\vTFdiffOCR}{0,001}
-\newcommand{\vTFdiffVLM}{0,007}
+\newcommand{\vTFdiffVLM}{0,008}
 \newcommand{\vHidQwen}{33\%}
-\newcommand{\vHidOthers}{3\%}
+\newcommand{\vHidOthers}{3,1\%}
 \newcommand{\vDoctrBox}{khung nghiêng}
 \newcommand{\vPaddleRec}{rec tiếng Anh}
 \newcommand{\vDeskew}{docTR và PP-OCRv5 xếp hộp sau khi xoay bù độ nghiêng của trang}
-\newcommand{\vFlorLoopNote}{Bộ dừng lặp (đoạn lặp $\ge$3 lần) được áp hậu kỳ lên output đã lưu của VLM (Florence-2 cắt 0 trang, Qwen cắt 85 trang), tương đương chạy trực tiếp vì giải mã tham lam, trừ thời gian. }
+\newcommand{\vFlorLoopNote}{Bộ dừng lặp (đoạn lặp $\ge$3 lần) được áp hậu kỳ lên output đã lưu của VLM (Florence-2 cắt 0 trang, Qwen cắt 85 trang); do re-tokenize BPE có thể gộp ký tự lặp (vd.\ chuỗi ``!'' thành 8 ký tự/token), điểm cắt hậu kỳ có thể dài hơn chạy trực tiếp và không giảm thời gian đã đo. }
 \newcommand{\vLoopQwen}{, dừng khi lặp (hậu kỳ)}
 \newcommand{\vParDoctr}{44\,M}
 \newcommand{\vMBDoctr}{170\,MB}
