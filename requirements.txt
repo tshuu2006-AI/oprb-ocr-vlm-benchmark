@@ -1,0 +1,17 @@
+# Minimal core dependencies for running src/ scripts locally (data prep, scoring, aggregation).
+#
+# Note:
+# - report/stats_vi.py, report/make_tables.py, report/make_text.py and scripts/build_*.py
+#   use ONLY the Python 3.10+ standard library (no pip packages required).
+# - Per-model inference dependencies (pytesseract, easyocr, python-doctr[torch],
+#   PaddleOCR 3.x in an isolated venv, transformers/accelerate/bitsandbytes) are installed
+#   automatically via:
+#       python3 src/oprb_eval.py install --models <model>
+
+rapidfuzz>=3.0
+huggingface_hub>=0.30
+numpy>=1.24
+pandas>=2.0
+pillow>=10.0
+matplotlib>=3.7
+tqdm>=4.65

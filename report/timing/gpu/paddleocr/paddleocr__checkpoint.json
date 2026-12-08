@@ -1,0 +1,25 @@
+{
+  "model": "paddleocr",
+  "sessions": [
+    {
+      "session": "timing-gpu",
+      "started": "2026-12-08 13:10:58",
+      "device": "gpu",
+      "workers": 1,
+      "pages_at_start": 0,
+      "pages_now": 100,
+      "ended": "2026-12-08 13:11:48"
+    }
+  ],
+  "fingerprint": "2688b62c12ca",
+  "settings": {
+    "model": "paddleocr",
+    "metric_version": 1,
+    "variant": "mobile",
+    "rev": 2
+  },
+  "n_selected": 100,
+  "n_done": 100,
+  "complete": true,
+  "updated": "2026-12-08 13:11:48"
+}

@@ -1,0 +1,18 @@
+{
+  "model": "qwen2_5_vl_3b",
+  "family": "VLM",
+  "display": "Qwen2.5-VL-3B (NF4)",
+  "resolution": "<=1280x28x28 px",
+  "note": "General instruction-tuned VLM (dynamic-resolution ViT + Qwen2.5 LLM), 4-bit NF4.",
+  "load_sec": 65.0,
+  "device": "Tesla T4",
+  "peak_gpu_mem_gb": 3.5,
+  "torch": "2.11.0+cu130",
+  "hf_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "quant": "4bit",
+  "params_m": 3754.6,
+  "weights_mb": 7161.5,
+  "max_new_tokens": 2048,
+  "batch_size": 1,
+  "max_pixels": 1003520
+}

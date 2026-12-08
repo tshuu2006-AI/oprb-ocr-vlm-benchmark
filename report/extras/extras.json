@@ -1,0 +1,1912 @@
+{
+ "pages": 2500,
+ "models": [
+  "doctr",
+  "easyocr",
+  "florence2",
+  "paddleocr",
+  "qwen2_5_vl_3b",
+  "tesseract"
+ ],
+ "occluded_share": {
+  "all": {
+   "hidden_words_pct": 0.973980389548051,
+   "pages_with_hidden_pct": 62.6,
+   "pages": 2500
+  },
+  "density:0p5pct": {
+   "hidden_words_pct": 0.6870883655974482,
+   "pages_with_hidden_pct": 65.46112115732369,
+   "pages": 553
+  },
+  "density:1p0pct": {
+   "hidden_words_pct": 1.0254284401340672,
+   "pages_with_hidden_pct": 68.90034364261169,
+   "pages": 582
+  },
+  "density:2p0pct": {
+   "hidden_words_pct": 1.8486481941969843,
+   "pages_with_hidden_pct": 73.29842931937172,
+   "pages": 573
+  },
+  "density:n/a": {
+   "hidden_words_pct": 0.5202901938221439,
+   "pages_with_hidden_pct": 48.23232323232323,
+   "pages": 792
+  },
+  "region:nontext": {
+   "hidden_words_pct": 1.0925328424751013,
+   "pages_with_hidden_pct": 61.03117505995204,
+   "pages": 834
+  },
+  "region:text": {
+   "hidden_words_pct": 0.9194427749635099,
+   "pages_with_hidden_pct": 63.38535414165666,
+   "pages": 1666
+  },
+  "type:Black_Ink": {
+   "hidden_words_pct": 1.5899095660159082,
+   "pages_with_hidden_pct": 88.55140186915888,
+   "pages": 428
+  },
+  "type:Sim": {
+   "hidden_words_pct": 1.01839713529065,
+   "pages_with_hidden_pct": 96.46464646464646,
+   "pages": 396
+  },
+  "type:Through_Dust": {
+   "hidden_words_pct": 0.09909268262471743,
+   "pages_with_hidden_pct": 9.836065573770492,
+   "pages": 427
+  },
+  "type:Through_Stamp": {
+   "hidden_words_pct": 0.0,
+   "pages_with_hidden_pct": 0.0,
+   "pages": 396
+  },
+  "type:White_Burnt": {
+   "hidden_words_pct": 1.5640771254798775,
+   "pages_with_hidden_pct": 88.96713615023474,
+   "pages": 426
+  },
+  "type:White_Whitener": {
+   "hidden_words_pct": 1.5092111578831116,
+   "pages_with_hidden_pct": 89.69555035128806,
+   "pages": 427
+  }
+ },
+ "occlusion_recall": {
+  "tesseract|all": {
+   "visible_recall": 0.6128928856199155,
+   "hidden_recall": 0.017249205628688154,
+   "hidden_lo": 0.012003693444136657,
+   "hidden_hi": 0.023019034971226208,
+   "hidden_words": 2203,
+   "full_recall": 0.017249205628688154,
+   "full_words": 2203
+  },
+  "tesseract|density:0p5pct": {
+   "visible_recall": 0.6176222521310004,
+   "hidden_recall": 0.03867403314917127,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 181,
+   "full_recall": 0.03867403314917127,
+   "full_words": 181
+  },
+  "tesseract|density:1p0pct": {
+   "visible_recall": 0.6212508312042838,
+   "hidden_recall": 0.0392156862745098,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 357,
+   "full_recall": 0.0392156862745098,
+   "full_words": 357
+  },
+  "tesseract|density:2p0pct": {
+   "visible_recall": 0.6172927356029112,
+   "hidden_recall": 0.01411764705882353,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 850,
+   "full_recall": 0.01411764705882353,
+   "full_words": 850
+  },
+  "tesseract|density:n/a": {
+   "visible_recall": 0.6011748511428389,
+   "hidden_recall": 0.006134969325153374,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 815,
+   "full_recall": 0.006134969325153374,
+   "full_words": 815
+  },
+  "tesseract|region:nontext": {
+   "visible_recall": 0.5901529980425838,
+   "hidden_recall": 0.016971279373368148,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 766,
+   "full_recall": 0.016971279373368148,
+   "full_words": 766
+  },
+  "tesseract|region:text": {
+   "visible_recall": 0.6243145469539099,
+   "hidden_recall": 0.017397355601948505,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 1437,
+   "full_recall": 0.017397355601948505,
+   "full_words": 1437
+  },
+  "tesseract|type:Black_Ink": {
+   "visible_recall": 0.6350493833478328,
+   "hidden_recall": 0.0211864406779661,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 472,
+   "full_recall": 0.0211864406779661,
+   "full_words": 472
+  },
+  "tesseract|type:Sim": {
+   "visible_recall": 0.6222751647767835,
+   "hidden_recall": 0.006134969325153374,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 815,
+   "full_recall": 0.006134969325153374,
+   "full_words": 815
+  },
+  "tesseract|type:Through_Dust": {
+   "visible_recall": 0.6182388790103193,
+   "hidden_recall": 0.0,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 1,
+   "full_recall": 0.0,
+   "full_words": 1
+  },
+  "tesseract|type:Through_Stamp": {
+   "visible_recall": 0.5815371065683956,
+   "hidden_recall": 0.0,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 0,
+   "full_recall": 0.0,
+   "full_words": 0
+  },
+  "tesseract|type:White_Burnt": {
+   "visible_recall": 0.6190922584173112,
+   "hidden_recall": 0.01809954751131222,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 442,
+   "full_recall": 0.01809954751131222,
+   "full_words": 442
+  },
+  "tesseract|type:White_Whitener": {
+   "visible_recall": 0.6033288238429058,
+   "hidden_recall": 0.03171247357293869,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 473,
+   "full_recall": 0.03171247357293869,
+   "full_words": 473
+  },
+  "easyocr|all": {
+   "visible_recall": 0.43275951186219735,
+   "hidden_recall": 0.013617793917385384,
+   "hidden_lo": 0.00862851952770209,
+   "hidden_hi": 0.018876611418047883,
+   "hidden_words": 2203,
+   "full_recall": 0.013617793917385384,
+   "full_words": 2203
+  },
+  "easyocr|density:0p5pct": {
+   "visible_recall": 0.4342515328248841,
+   "hidden_recall": 0.011049723756906077,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 181,
+   "full_recall": 0.011049723756906077,
+   "full_words": 181
+  },
+  "easyocr|density:1p0pct": {
+   "visible_recall": 0.43347449223626033,
+   "hidden_recall": 0.028011204481792718,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 357,
+   "full_recall": 0.028011204481792718,
+   "full_words": 357
+  },
+  "easyocr|density:2p0pct": {
+   "visible_recall": 0.4322185186572288,
+   "hidden_recall": 0.01647058823529412,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 850,
+   "full_recall": 0.01647058823529412,
+   "full_words": 850
+  },
+  "easyocr|density:n/a": {
+   "visible_recall": 0.43161774121262564,
+   "hidden_recall": 0.0049079754601227,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 815,
+   "full_recall": 0.0049079754601227,
+   "full_words": 815
+  },
+  "easyocr|region:nontext": {
+   "visible_recall": 0.39740742220269243,
+   "hidden_recall": 0.020887728459530026,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 766,
+   "full_recall": 0.020887728459530026,
+   "full_words": 766
+  },
+  "easyocr|region:text": {
+   "visible_recall": 0.4505159582899439,
+   "hidden_recall": 0.009742519137091163,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 1437,
+   "full_recall": 0.009742519137091163,
+   "full_words": 1437
+  },
+  "easyocr|type:Black_Ink": {
+   "visible_recall": 0.4442624908312437,
+   "hidden_recall": 0.012711864406779662,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 472,
+   "full_recall": 0.012711864406779662,
+   "full_words": 472
+  },
+  "easyocr|type:Sim": {
+   "visible_recall": 0.4377749738515432,
+   "hidden_recall": 0.0049079754601227,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 815,
+   "full_recall": 0.0049079754601227,
+   "full_words": 815
+  },
+  "easyocr|type:Through_Dust": {
+   "visible_recall": 0.43754464353561606,
+   "hidden_recall": 0.0,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 1,
+   "full_recall": 0.0,
+   "full_words": 1
+  },
+  "easyocr|type:Through_Stamp": {
+   "visible_recall": 0.42588729739334663,
+   "hidden_recall": 0.0,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 0,
+   "full_recall": 0.0,
+   "full_words": 0
+  },
+  "easyocr|type:White_Burnt": {
+   "visible_recall": 0.426130771033513,
+   "hidden_recall": 0.011312217194570135,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 442,
+   "full_recall": 0.011312217194570135,
+   "full_words": 442
+  },
+  "easyocr|type:White_Whitener": {
+   "visible_recall": 0.4258352806132907,
+   "hidden_recall": 0.03171247357293869,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 473,
+   "full_recall": 0.03171247357293869,
+   "full_words": 473
+  },
+  "doctr|all": {
+   "visible_recall": 0.889856462269758,
+   "hidden_recall": 0.024965955515206535,
+   "hidden_lo": 0.01827318410232983,
+   "hidden_hi": 0.03275785745905268,
+   "hidden_words": 2203,
+   "full_recall": 0.024965955515206535,
+   "full_words": 2203
+  },
+  "doctr|density:0p5pct": {
+   "visible_recall": 0.9051353372214745,
+   "hidden_recall": 0.03314917127071823,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 181,
+   "full_recall": 0.03314917127071823,
+   "full_words": 181
+  },
+  "doctr|density:1p0pct": {
+   "visible_recall": 0.9049977251251181,
+   "hidden_recall": 0.05322128851540616,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 357,
+   "full_recall": 0.05322128851540616,
+   "full_words": 357
+  },
+  "doctr|density:2p0pct": {
+   "visible_recall": 0.8923510979613747,
+   "hidden_recall": 0.024705882352941175,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 850,
+   "full_recall": 0.024705882352941175,
+   "full_words": 850
+  },
+  "doctr|density:n/a": {
+   "visible_recall": 0.8676491772840771,
+   "hidden_recall": 0.011042944785276074,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 815,
+   "full_recall": 0.011042944785276074,
+   "full_words": 815
+  },
+  "doctr|region:nontext": {
+   "visible_recall": 0.9001917468940998,
+   "hidden_recall": 0.03263707571801567,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 766,
+   "full_recall": 0.03263707571801567,
+   "full_words": 766
+  },
+  "doctr|region:text": {
+   "visible_recall": 0.8846653143202252,
+   "hidden_recall": 0.020876826722338204,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 1437,
+   "full_recall": 0.020876826722338204,
+   "full_words": 1437
+  },
+  "doctr|type:Black_Ink": {
+   "visible_recall": 0.8938727120754653,
+   "hidden_recall": 0.036016949152542374,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 472,
+   "full_recall": 0.036016949152542374,
+   "full_words": 472
+  },
+  "doctr|type:Sim": {
+   "visible_recall": 0.8910729998505802,
+   "hidden_recall": 0.011042944785276074,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 815,
+   "full_recall": 0.011042944785276074,
+   "full_words": 815
+  },
+  "doctr|type:Through_Dust": {
+   "visible_recall": 0.8923387893433031,
+   "hidden_recall": 0.0,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 1,
+   "full_recall": 0.0,
+   "full_words": 1
+  },
+  "doctr|type:Through_Stamp": {
+   "visible_recall": 0.8458489778890279,
+   "hidden_recall": 0.0,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 0,
+   "full_recall": 0.0,
+   "full_words": 0
+  },
+  "doctr|type:White_Burnt": {
+   "visible_recall": 0.9133973908288415,
+   "hidden_recall": 0.01809954751131222,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 442,
+   "full_recall": 0.01809954751131222,
+   "full_words": 442
+  },
+  "doctr|type:White_Whitener": {
+   "visible_recall": 0.904111835362604,
+   "hidden_recall": 0.04439746300211417,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 473,
+   "full_recall": 0.04439746300211417,
+   "full_words": 473
+  },
+  "paddleocr|all": {
+   "visible_recall": 0.8899259138559922,
+   "hidden_recall": 0.030866999546073536,
+   "hidden_lo": 0.022181982797645994,
+   "hidden_hi": 0.04028648164726947,
+   "hidden_words": 2203,
+   "full_recall": 0.030866999546073536,
+   "full_words": 2203
+  },
+  "paddleocr|density:0p5pct": {
+   "visible_recall": 0.9078869448183041,
+   "hidden_recall": 0.055248618784530384,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 181,
+   "full_recall": 0.055248618784530384,
+   "full_words": 181
+  },
+  "paddleocr|density:1p0pct": {
+   "visible_recall": 0.9065026423546705,
+   "hidden_recall": 0.07563025210084033,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 357,
+   "full_recall": 0.07563025210084033,
+   "full_words": 357
+  },
+  "paddleocr|density:2p0pct": {
+   "visible_recall": 0.9001036165936357,
+   "hidden_recall": 0.029411764705882353,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 850,
+   "full_recall": 0.029411764705882353,
+   "full_words": 850
+  },
+  "paddleocr|density:n/a": {
+   "visible_recall": 0.8600142454702606,
+   "hidden_recall": 0.007361963190184049,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 815,
+   "full_recall": 0.007361963190184049,
+   "full_words": 815
+  },
+  "paddleocr|region:nontext": {
+   "visible_recall": 0.9012823073542924,
+   "hidden_recall": 0.04177545691906005,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 766,
+   "full_recall": 0.04177545691906005,
+   "full_words": 766
+  },
+  "paddleocr|region:text": {
+   "visible_recall": 0.8842218891517337,
+   "hidden_recall": 0.025052192066805846,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 1437,
+   "full_recall": 0.025052192066805846,
+   "full_words": 1437
+  },
+  "paddleocr|type:Black_Ink": {
+   "visible_recall": 0.8981713661873326,
+   "hidden_recall": 0.038135593220338986,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 472,
+   "full_recall": 0.038135593220338986,
+   "full_words": 472
+  },
+  "paddleocr|type:Sim": {
+   "visible_recall": 0.8851045108163299,
+   "hidden_recall": 0.007361963190184049,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 815,
+   "full_recall": 0.007361963190184049,
+   "full_words": 815
+  },
+  "paddleocr|type:Through_Dust": {
+   "visible_recall": 0.9000972659158953,
+   "hidden_recall": 0.0,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 1,
+   "full_recall": 0.0,
+   "full_words": 1
+  },
+  "paddleocr|type:Through_Stamp": {
+   "visible_recall": 0.8366631128416694,
+   "hidden_recall": 0.0,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 0,
+   "full_recall": 0.0,
+   "full_words": 0
+  },
+  "paddleocr|type:White_Burnt": {
+   "visible_recall": 0.9180298414186392,
+   "hidden_recall": 0.027149321266968326,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 442,
+   "full_recall": 0.027149321266968326,
+   "full_words": 442
+  },
+  "paddleocr|type:White_Whitener": {
+   "visible_recall": 0.9028163817488624,
+   "hidden_recall": 0.06765327695560254,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 473,
+   "full_recall": 0.06765327695560254,
+   "full_words": 473
+  },
+  "florence2|all": {
+   "visible_recall": 0.37848309722020024,
+   "hidden_recall": 0.03041307308216069,
+   "hidden_lo": 0.02288329519450801,
+   "hidden_hi": 0.03771849126034959,
+   "hidden_words": 2203,
+   "full_recall": 0.03041307308216069,
+   "full_words": 2203
+  },
+  "florence2|density:0p5pct": {
+   "visible_recall": 0.3848183041722746,
+   "hidden_recall": 0.03314917127071823,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 181,
+   "full_recall": 0.03314917127071823,
+   "full_words": 181
+  },
+  "florence2|density:1p0pct": {
+   "visible_recall": 0.3781833665815047,
+   "hidden_recall": 0.058823529411764705,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 357,
+   "full_recall": 0.058823529411764705,
+   "full_words": 357
+  },
+  "florence2|density:2p0pct": {
+   "visible_recall": 0.3697926419734592,
+   "hidden_recall": 0.027058823529411764,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 850,
+   "full_recall": 0.027058823529411764,
+   "full_words": 850
+  },
+  "florence2|density:n/a": {
+   "visible_recall": 0.38002192842051347,
+   "hidden_recall": 0.020858895705521473,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 815,
+   "full_recall": 0.020858895705521473,
+   "full_words": 815
+  },
+  "florence2|region:nontext": {
+   "visible_recall": 0.3491231574321895,
+   "hidden_recall": 0.03263707571801567,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 766,
+   "full_recall": 0.03263707571801567,
+   "full_words": 766
+  },
+  "florence2|region:text": {
+   "visible_recall": 0.3932298407080356,
+   "hidden_recall": 0.029227557411273485,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 1437,
+   "full_recall": 0.029227557411273485,
+   "full_words": 1437
+  },
+  "florence2|type:Black_Ink": {
+   "visible_recall": 0.40747658768742645,
+   "hidden_recall": 0.03177966101694915,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 472,
+   "full_recall": 0.03177966101694915,
+   "full_words": 472
+  },
+  "florence2|type:Sim": {
+   "visible_recall": 0.36931582355187353,
+   "hidden_recall": 0.020858895705521473,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 815,
+   "full_recall": 0.020858895705521473,
+   "full_words": 815
+  },
+  "florence2|type:Through_Dust": {
+   "visible_recall": 0.3819130989832672,
+   "hidden_recall": 0.0,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 1,
+   "full_recall": 0.0,
+   "full_words": 1
+  },
+  "florence2|type:Through_Stamp": {
+   "visible_recall": 0.38998593921414115,
+   "hidden_recall": 0.0,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 0,
+   "full_recall": 0.0,
+   "full_words": 0
+  },
+  "florence2|type:White_Burnt": {
+   "visible_recall": 0.3715022263885634,
+   "hidden_recall": 0.03167420814479638,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 442,
+   "full_recall": 0.03167420814479638,
+   "full_words": 442
+  },
+  "florence2|type:White_Whitener": {
+   "visible_recall": 0.35108432747099577,
+   "hidden_recall": 0.04439746300211417,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 473,
+   "full_recall": 0.04439746300211417,
+   "full_words": 473
+  },
+  "qwen2_5_vl_3b|all": {
+   "visible_recall": 0.796170279262157,
+   "hidden_recall": 0.32637312755333636,
+   "hidden_lo": 0.30527752502274796,
+   "hidden_hi": 0.34725480994838104,
+   "hidden_words": 2203,
+   "full_recall": 0.32637312755333636,
+   "full_words": 2203
+  },
+  "qwen2_5_vl_3b|density:0p5pct": {
+   "visible_recall": 0.7976192612531778,
+   "hidden_recall": 0.3812154696132597,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 181,
+   "full_recall": 0.3812154696132597,
+   "full_words": 181
+  },
+  "qwen2_5_vl_3b|density:1p0pct": {
+   "visible_recall": 0.8127661311961175,
+   "hidden_recall": 0.3081232492997199,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 357,
+   "full_recall": 0.3081232492997199,
+   "full_words": 357
+  },
+  "qwen2_5_vl_3b|density:2p0pct": {
+   "visible_recall": 0.8100570515461344,
+   "hidden_recall": 0.26941176470588235,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 850,
+   "full_recall": 0.26941176470588235,
+   "full_words": 850
+  },
+  "qwen2_5_vl_3b|density:n/a": {
+   "visible_recall": 0.774913566809655,
+   "hidden_recall": 0.3815950920245399,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 815,
+   "full_recall": 0.3815950920245399,
+   "full_words": 815
+  },
+  "qwen2_5_vl_3b|region:nontext": {
+   "visible_recall": 0.7503615227899173,
+   "hidden_recall": 0.2924281984334204,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 766,
+   "full_recall": 0.2924281984334204,
+   "full_words": 766
+  },
+  "qwen2_5_vl_3b|region:text": {
+   "visible_recall": 0.8191788407943129,
+   "hidden_recall": 0.3444676409185804,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 1437,
+   "full_recall": 0.3444676409185804,
+   "full_words": 1437
+  },
+  "qwen2_5_vl_3b|type:Black_Ink": {
+   "visible_recall": 0.7944748648141514,
+   "hidden_recall": 0.3220338983050847,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 472,
+   "full_recall": 0.3220338983050847,
+   "full_words": 472
+  },
+  "qwen2_5_vl_3b|type:Sim": {
+   "visible_recall": 0.7617419022794814,
+   "hidden_recall": 0.3815950920245399,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 815,
+   "full_recall": 0.3815950920245399,
+   "full_words": 815
+  },
+  "qwen2_5_vl_3b|type:Through_Dust": {
+   "visible_recall": 0.8171400781166887,
+   "hidden_recall": 0.0,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 1,
+   "full_recall": 0.0,
+   "full_words": 1
+  },
+  "qwen2_5_vl_3b|type:Through_Stamp": {
+   "visible_recall": 0.7871722369010646,
+   "hidden_recall": 0.0,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 0,
+   "full_recall": 0.0,
+   "full_words": 0
+  },
+  "qwen2_5_vl_3b|type:White_Burnt": {
+   "visible_recall": 0.8073431763143505,
+   "hidden_recall": 0.24660633484162897,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 442,
+   "full_recall": 0.24660633484162897,
+   "full_words": 442
+  },
+  "qwen2_5_vl_3b|type:White_Whitener": {
+   "visible_recall": 0.8070020087730086,
+   "hidden_recall": 0.3107822410147992,
+   "hidden_lo": NaN,
+   "hidden_hi": NaN,
+   "hidden_words": 473,
+   "full_recall": 0.3107822410147992,
+   "full_words": 473
+  }
+ },
+ "label_recall": {
+  "doctr|nontext|body": {
+   "recall": 0.8788395814849619,
+   "words": 190483
+  },
+  "doctr|nontext|caption": {
+   "recall": 0.8904227782571182,
+   "words": 22021
+  },
+  "doctr|nontext|equation": {
+   "recall": 0.24466268146883005,
+   "words": 4684
+  },
+  "doctr|nontext|other": {
+   "recall": 0.832843399251737,
+   "words": 7484
+  },
+  "doctr|nontext|table": {
+   "recall": 0.7439306358381503,
+   "words": 1730
+  },
+  "doctr|text|body": {
+   "recall": 0.887163682337592,
+   "words": 495142
+  },
+  "doctr|text|caption": {
+   "recall": 0.8450620934358368,
+   "words": 1691
+  },
+  "doctr|text|equation": {
+   "recall": 0.15056179775280898,
+   "words": 16910
+  },
+  "doctr|text|other": {
+   "recall": 0.9026882518936581,
+   "words": 67330
+  },
+  "doctr|text|table": {
+   "recall": 0.6942590120160214,
+   "words": 6741
+  },
+  "easyocr|nontext|body": {
+   "recall": 0.38706866229532294,
+   "words": 190483
+  },
+  "easyocr|nontext|caption": {
+   "recall": 0.3143363153353617,
+   "words": 22021
+  },
+  "easyocr|nontext|equation": {
+   "recall": 0.10290350128095645,
+   "words": 4684
+  },
+  "easyocr|nontext|other": {
+   "recall": 0.2254142169962587,
+   "words": 7484
+  },
+  "easyocr|nontext|table": {
+   "recall": 0.20751445086705203,
+   "words": 1730
+  },
+  "easyocr|text|body": {
+   "recall": 0.45653772049230323,
+   "words": 495142
+  },
+  "easyocr|text|caption": {
+   "recall": 0.2667060910703726,
+   "words": 1691
+  },
+  "easyocr|text|equation": {
+   "recall": 0.08604376108811354,
+   "words": 16910
+  },
+  "easyocr|text|other": {
+   "recall": 0.37775137383038765,
+   "words": 67330
+  },
+  "easyocr|text|table": {
+   "recall": 0.21287642782969884,
+   "words": 6741
+  },
+  "florence2|nontext|body": {
+   "recall": 0.3320978775008793,
+   "words": 190483
+  },
+  "florence2|nontext|caption": {
+   "recall": 0.3794559738431497,
+   "words": 22021
+  },
+  "florence2|nontext|equation": {
+   "recall": 0.06981212638770282,
+   "words": 4684
+  },
+  "florence2|nontext|other": {
+   "recall": 0.146044895777659,
+   "words": 7484
+  },
+  "florence2|nontext|table": {
+   "recall": 0.10809248554913295,
+   "words": 1730
+  },
+  "florence2|text|body": {
+   "recall": 0.4415824147416297,
+   "words": 495142
+  },
+  "florence2|text|caption": {
+   "recall": 0.3571850975753992,
+   "words": 1691
+  },
+  "florence2|text|equation": {
+   "recall": 0.06652868125369604,
+   "words": 16910
+  },
+  "florence2|text|other": {
+   "recall": 0.24593791771869894,
+   "words": 67330
+  },
+  "florence2|text|table": {
+   "recall": 0.07802996588043316,
+   "words": 6741
+  },
+  "paddleocr|nontext|body": {
+   "recall": 0.8901791760944546,
+   "words": 190483
+  },
+  "paddleocr|nontext|caption": {
+   "recall": 0.8816584169656237,
+   "words": 22021
+  },
+  "paddleocr|nontext|equation": {
+   "recall": 0.3104184457728437,
+   "words": 4684
+  },
+  "paddleocr|nontext|other": {
+   "recall": 0.8462052378407269,
+   "words": 7484
+  },
+  "paddleocr|nontext|table": {
+   "recall": 0.8375722543352602,
+   "words": 1730
+  },
+  "paddleocr|text|body": {
+   "recall": 0.8927923706734634,
+   "words": 495142
+  },
+  "paddleocr|text|caption": {
+   "recall": 0.8657599053814311,
+   "words": 1691
+  },
+  "paddleocr|text|equation": {
+   "recall": 0.2670609107037256,
+   "words": 16910
+  },
+  "paddleocr|text|other": {
+   "recall": 0.9118223674439329,
+   "words": 67330
+  },
+  "paddleocr|text|table": {
+   "recall": 0.8862186619195965,
+   "words": 6741
+  },
+  "qwen2_5_vl_3b|nontext|body": {
+   "recall": 0.7389583322396225,
+   "words": 190483
+  },
+  "qwen2_5_vl_3b|nontext|caption": {
+   "recall": 0.7005131465419372,
+   "words": 22021
+  },
+  "qwen2_5_vl_3b|nontext|equation": {
+   "recall": 0.23398804440649018,
+   "words": 4684
+  },
+  "qwen2_5_vl_3b|nontext|other": {
+   "recall": 0.6733030464991983,
+   "words": 7484
+  },
+  "qwen2_5_vl_3b|nontext|table": {
+   "recall": 0.508092485549133,
+   "words": 1730
+  },
+  "qwen2_5_vl_3b|text|body": {
+   "recall": 0.8353543024021391,
+   "words": 495142
+  },
+  "qwen2_5_vl_3b|text|caption": {
+   "recall": 0.6848018923713779,
+   "words": 1691
+  },
+  "qwen2_5_vl_3b|text|equation": {
+   "recall": 0.1582495564754583,
+   "words": 16910
+  },
+  "qwen2_5_vl_3b|text|other": {
+   "recall": 0.8155948314272984,
+   "words": 67330
+  },
+  "qwen2_5_vl_3b|text|table": {
+   "recall": 0.4757454383622608,
+   "words": 6741
+  },
+  "tesseract|nontext|body": {
+   "recall": 0.5945149960888898,
+   "words": 190483
+  },
+  "tesseract|nontext|caption": {
+   "recall": 0.4925752690613505,
+   "words": 22021
+  },
+  "tesseract|nontext|equation": {
+   "recall": 0.10183603757472245,
+   "words": 4684
+  },
+  "tesseract|nontext|other": {
+   "recall": 0.3988508818813469,
+   "words": 7484
+  },
+  "tesseract|nontext|table": {
+   "recall": 0.2208092485549133,
+   "words": 1730
+  },
+  "tesseract|text|body": {
+   "recall": 0.6423833970860884,
+   "words": 495142
+  },
+  "tesseract|text|caption": {
+   "recall": 0.42992312241277353,
+   "words": 1691
+  },
+  "tesseract|text|equation": {
+   "recall": 0.06954464813719692,
+   "words": 16910
+  },
+  "tesseract|text|other": {
+   "recall": 0.5663597207782564,
+   "words": 67330
+  },
+  "tesseract|text|table": {
+   "recall": 0.2363150867823765,
+   "words": 6741
+  }
+ },
+ "label_share": {
+  "text|body": {
+   "share_pct": 79.38288829741565,
+   "words": 739658
+  },
+  "text|caption": {
+   "share_pct": 0.5435949171460462,
+   "words": 5065
+  },
+  "text|equation": {
+   "share_pct": 7.948291405512149,
+   "words": 74059
+  },
+  "text|table": {
+   "share_pct": 1.6709238430497124,
+   "words": 15569
+  },
+  "text|figure": {
+   "share_pct": 0.0,
+   "words": 0
+  },
+  "text|other": {
+   "share_pct": 10.454301536876448,
+   "words": 97409
+  },
+  "nontext|body": {
+   "share_pct": 78.8261396006411,
+   "words": 337878
+  },
+  "nontext|caption": {
+   "share_pct": 13.136056849968622,
+   "words": 56306
+  },
+  "nontext|equation": {
+   "share_pct": 3.7973856666596677,
+   "words": 16277
+  },
+  "nontext|table": {
+   "share_pct": 0.9086943031049582,
+   "words": 3895
+  },
+  "nontext|figure": {
+   "share_pct": 0.0,
+   "words": 0
+  },
+  "nontext|other": {
+   "share_pct": 3.331723579625651,
+   "words": 14281
+  }
+ },
+ "revisions": {
+  "easyocr": 1,
+  "doctr": 2,
+  "florence2": 1,
+  "tesseract": 1,
+  "qwen2_5_vl_3b": 1,
+  "paddleocr": 2
+ },
+ "posthoc_loop_stop": {
+  "florence2": {
+   "pages": 2500,
+   "cut": 0
+  },
+  "qwen2_5_vl_3b": {
+   "pages": 2500,
+   "cut": 85
+  }
+ },
+ "model_info": {
+  "easyocr": {
+   "model": "easyocr",
+   "family": "OCR",
+   "display": "EasyOCR (CRAFT+CRNN)",
+   "resolution": "canvas 2560 px",
+   "note": "CRAFT text detector + CRNN (ResNet+BiLSTM+CTC) recognizer.",
+   "load_sec": 10.2,
+   "device": "cpu (1 thread/worker)",
+   "torch": "2.11.0+cpu",
+   "engine_version": "1.7.2",
+   "params_m": 22.2,
+   "weights_mb": 108.4
+  },
+  "doctr": {
+   "model": "doctr",
+   "family": "OCR",
+   "display": "docTR (DBNet-R50+CRNN)",
+   "resolution": "1024x1024 det",
+   "note": "Mindee docTR: db_resnet50 detector + crnn_vgg16_bn recognizer; rotated boxes (assume_straight_pages=False) since rev 2.",
+   "load_sec": 20.6,
+   "device": "Tesla T4",
+   "peak_gpu_mem_gb": 1.24,
+   "torch": "2.11.0+cu130",
+   "engine_version": "1.2.0",
+   "archs": "db_resnet50+crnn_vgg16_bn",
+   "params_m": 44.3,
+   "weights_mb": 169.6
+  },
+  "florence2": {
+   "model": "florence2",
+   "family": "VLM",
+   "display": "Florence-2-base",
+   "resolution": "768x768",
+   "note": "DaViT encoder + BART-style decoder, '<OCR>' task prompt; 1024-token decoder limit.",
+   "load_sec": 51.2,
+   "device": "Tesla T4",
+   "peak_gpu_mem_gb": 1.96,
+   "torch": "2.11.0+cu130",
+   "hf_id": "florence-community/Florence-2-base",
+   "params_m": 231.4,
+   "weights_mb": 441.7,
+   "max_new_tokens": 1024,
+   "batch_size": 8,
+   "dtype": "torch.float16"
+  },
+  "tesseract": {
+   "model": "tesseract",
+   "family": "OCR",
+   "display": "Tesseract (LSTM)",
+   "resolution": "native page",
+   "note": "Classical engine with its own page-layout analysis; LSTM line recognizer (eng).",
+   "load_sec": 1.4,
+   "engine_version": "5.3.4",
+   "weights_mb": 3.9,
+   "device": "cpu (1 thread / worker)",
+   "config": "--oem 1 --psm 3"
+  },
+  "qwen2_5_vl_3b": {
+   "model": "qwen2_5_vl_3b",
+   "family": "VLM",
+   "display": "Qwen2.5-VL-3B (NF4)",
+   "resolution": "<=1280x28x28 px",
+   "note": "General instruction-tuned VLM (dynamic-resolution ViT + Qwen2.5 LLM), 4-bit NF4.",
+   "load_sec": 102.6,
+   "device": "Tesla T4",
+   "peak_gpu_mem_gb": 3.5,
+   "torch": "2.11.0+cu130",
+   "hf_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+   "quant": "4bit",
+   "params_m": 3754.6,
+   "weights_mb": 7161.5,
+   "max_new_tokens": 2048,
+   "batch_size": 4,
+   "max_pixels": 1003520
+  },
+  "paddleocr": {
+   "model": "paddleocr",
+   "family": "OCR",
+   "display": "PP-OCRv5 mobile",
+   "resolution": "native page",
+   "note": "PaddleOCR 3.x PP-OCRv5 mobile detector + English recognizer en_PP-OCRv5_mobile_rec (the model PaddleOCR picks for lang='en'; rev 1 used the Chinese-centric PP-OCRv5_mobile_rec).",
+   "load_sec": 11.8,
+   "engine_version": "paddle 3.2.0, paddleocr 3.8.0",
+   "device": "cpu",
+   "models": "PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+   "mkldnn": true,
+   "cpu_threads": 1,
+   "weights_mb": 12.4
+  }
+ },
+ "data_quality": {
+  "skew_pages": 2483,
+  "skew_abs_median": 2.602562202499806,
+  "skew_over_0p5_pct": 88.19975835682642,
+  "skew_over_2_pct": 60.249697946033024,
+  "skew_abs_max": 5.194428907734806,
+  "cid_pct": 1.3224319620265186,
+  "hidden_full_tokens": 12596,
+  "hidden_partial_tokens": 36,
+  "reversed_pages": 3,
+  "reversed_examples": [
+   {
+    "uid": "nontext/White_Whitener__1p0pct__104.tar_1507.01209.gz_ACM_MM_arxiv_22_ori",
+    "reversed_tokens": 14,
+    "tokens": 76,
+    "examples": [
+     "erusaem",
+     "erusaem",
+     "tesatad",
+     "snoitanibmoc",
+     "nwohs"
+    ]
+   },
+   {
+    "uid": "text/Black_Ink__1p0pct__1.tar_1801.00243.gz_Liu_Forbes_Anderson_arXiv_Dec2017_33_ori",
+    "reversed_tokens": 14,
+    "tokens": 154,
+    "examples": [
+     "seulav",
+     "detroper",
+     "noisserger",
+     "raenil",
+     "sdohtem"
+    ]
+   },
+   {
+    "uid": "text/Sim__11.tar_1801.04467.gz_T1_pointsources_15_ori",
+    "reversed_tokens": 12,
+    "tokens": 1195,
+    "examples": [
+     "secruos",
+     "tniop",
+     "htiw",
+     "dekram",
+     "hctam"
+    ]
+   }
+  ],
+  "papers": 2035
+ },
+ "examples": [
+  {
+   "example": 1,
+   "uid": "text/Black_Ink__0p5pct__1.tar_1401.0011.gz_dispersion_MNRAS_V2_6_ori",
+   "auto": null,
+   "crop_box": [
+    35,
+    70,
+    676,
+    215
+   ],
+   "excerpt_tokens": 32,
+   "hidden_in_excerpt": 0,
+   "hidden_on_page": 10,
+   "hidden_words": [],
+   "occlusion_type": "Black_Ink",
+   "occlusion_density": "0p5pct",
+   "texts": {
+    "gt": [
+     [
+      "7",
+      ""
+     ],
+     [
+      "pute",
+      ""
+     ],
+     [
+      "the",
+      ""
+     ],
+     [
+      "cosmic",
+      ""
+     ],
+     [
+      "shear",
+      ""
+     ],
+     [
+      "power",
+      ""
+     ],
+     [
+      "spectrum,",
+      ""
+     ],
+     [
+      "and",
+      ""
+     ],
+     [
+      "then",
+      ""
+     ],
+     [
+      "changed",
+      ""
+     ],
+     [
+      "the",
+      ""
+     ],
+     [
+      "model",
+      ""
+     ],
+     [
+      "verse",
+      ""
+     ],
+     [
+      "in",
+      ""
+     ],
+     [
+      "the",
+      ""
+     ],
+     [
+      "box:",
+      ""
+     ],
+     [
+      "multiscale",
+      ""
+     ],
+     [
+      "simulations",
+      ""
+     ],
+     [
+      "of",
+      ""
+     ],
+     [
+      "cosmic",
+      ""
+     ],
+     [
+      "structure\u201d.",
+      ""
+     ],
+     [
+      "We",
+      ""
+     ],
+     [
+      "parameters",
+      ""
+     ],
+     [
+      "(that",
+      ""
+     ],
+     [
+      "in",
+      ""
+     ],
+     [
+      "their",
+      ""
+     ],
+     [
+      "case",
+      ""
+     ],
+     [
+      "also",
+      ""
+     ],
+     [
+      "include",
+      ""
+     ],
+     [
+      "a",
+      ""
+     ],
+     [
+      "redshift",
+      ""
+     ],
+     [
+      "modulation",
+      ""
+     ]
+    ],
+    "models": {
+     "tesseract": {
+      "excerpt": "7 pect owt eran mt ie i oe oo tcl sit moleion pert tos) in exer ibe eas of MASTS the",
+      "f1": 0.22797927461139897,
+      "f1_len": 0.32623318385650224,
+      "precision": 0.32038834951456313,
+      "recall": 0.1769436997319035,
+      "cer": 0.7246221950847199,
+      "hyp_words": 618,
+      "truncated": false,
+      "hidden_found": []
+     },
+     "easyocr": {
+      "excerpt": "the rinchuae # tedhift mexlulation Wh pufamclets (thai in thcir \u20acave ale he ntults of hydrody natnge concentraions) in",
+      "f1": 0.13660062565172057,
+      "f1_len": 0.26776519052523173,
+      "precision": 0.1639549436795995,
+      "recall": 0.11706881143878463,
+      "cer": 0.6458555945657152,
+      "hyp_words": 799,
+      "truncated": false,
+      "hidden_found": []
+     },
+     "doctr": {
+      "excerpt": "7 the cosmic shear power spectrum. and then changed the model simulations of cosmic structure\". We parameters pute (that in their case also include a redshift modulation",
+      "f1": 0.8016378525932667,
+      "f1_len": 0.9336263736263736,
+      "precision": 0.8164967562557924,
+      "recall": 0.7873100983020554,
+      "cer": 0.45351854678675013,
+      "hyp_words": 1079,
+      "truncated": false,
+      "hidden_found": []
+     },
+     "paddleocr": {
+      "excerpt": "pute the cosmic shear power spectrum, and then changed the model parameters (that in their case also include a redshift modulation",
+      "f1": 0.9053013140009062,
+      "f1_len": 0.9638128861429831,
+      "precision": 0.9181985294117647,
+      "recall": 0.8927613941018767,
+      "cer": 0.6704319951152495,
+      "hyp_words": 1088,
+      "truncated": false,
+      "hidden_found": []
+     },
+     "florence2": {
+      "excerpt": "the cosmic power spectrum, then changed the modelverve in the box: multisic simulations of cosmic structure. Weparameters that in their care also include a",
+      "f1": 0.25784753363228696,
+      "f1_len": 0.3721998851234922,
+      "precision": 0.3458646616541353,
+      "recall": 0.20554066130473636,
+      "cer": 0.724011601282247,
+      "hyp_words": 665,
+      "truncated": true,
+      "hidden_found": []
+     },
+     "qwen2_5_vl_3b": {
+      "excerpt": "7 Pute the cosmic shear power spectrum, and then changed the model parameters (that in their case also include a redshift modulation",
+      "f1": 0.8388017118402282,
+      "f1_len": 0.8725761772853184,
+      "precision": 0.8963414634146342,
+      "recall": 0.7882037533512064,
+      "cer": 0.6510456418867349,
+      "hyp_words": 984,
+      "truncated": true,
+      "hidden_found": []
+     }
+    },
+    "ref_words": 1119,
+    "hidden_words": []
+   }
+  },
+  {
+   "example": 2,
+   "uid": "text/Sim__110.tar_1507.04759.gz_hertz_waveeqn-Jan18-Submitted_36_ori",
+   "auto": "occlusion",
+   "crop_box": [
+    104,
+    447,
+    739,
+    634
+   ],
+   "excerpt_tokens": 39,
+   "hidden_in_excerpt": 3,
+   "hidden_on_page": 6,
+   "hidden_words": [
+    "following",
+    "result",
+    "into"
+   ],
+   "occlusion_type": "Sim",
+   "occlusion_density": "n/a",
+   "texts": {
+    "gt": [
+     [
+      "=",
+      ""
+     ],
+     [
+      "1,",
+      ""
+     ],
+     [
+      "and",
+      ""
+     ],
+     [
+      "h",
+      ""
+     ],
+     [
+      "=",
+      ""
+     ],
+     [
+      "g2",
+      ""
+     ],
+     [
+      "when",
+      ""
+     ],
+     [
+      "k",
+      ""
+     ],
+     [
+      "=",
+      ""
+     ],
+     [
+      "3",
+      ""
+     ],
+     [
+      "since",
+      ""
+     ],
+     [
+      "q",
+      ""
+     ],
+     [
+      "=",
+      ""
+     ],
+     [
+      "1/2,",
+      ""
+     ],
+     [
+      "we",
+      ""
+     ],
+     [
+      "obtain",
+      ""
+     ],
+     [
+      "the",
+      ""
+     ],
+     [
+      "following",
+      "full"
+     ],
+     [
+      "result",
+      "full"
+     ],
+     [
+      "after",
+      ""
+     ],
+     [
+      "taking",
+      ""
+     ],
+     [
+      "into",
+      "full"
+     ],
+     [
+      "account",
+      ""
+     ],
+     [
+      "the",
+      ""
+     ],
+     [
+      "necessary",
+      ""
+     ],
+     [
+      "and",
+      ""
+     ],
+     [
+      "su\ufb03cient",
+      ""
+     ],
+     [
+      "conditions",
+      ""
+     ],
+     [
+      "(3.53),",
+      ""
+     ],
+     [
+      "(3.55),",
+      ""
+     ],
+     [
+      "(3.56)",
+      ""
+     ],
+     [
+      "on",
+      ""
+     ],
+     [
+      "g",
+      ""
+     ],
+     [
+      "and",
+      ""
+     ],
+     [
+      "g",
+      ""
+     ],
+     [
+      ".",
+      ""
+     ],
+     [
+      "1",
+      ""
+     ],
+     [
+      "0",
+      ""
+     ],
+     [
+      "Proposition",
+      ""
+     ]
+    ],
+    "models": {
+     "tesseract": {
+      "excerpt": "3 since \u00a2 = 1/2, we obtain the Falco aaa \u2018after taking inep account the necessary and sufficient conditions (3.53), (3.58), (8:96) on gr and Proposition",
+      "f1": 0.44122383252818037,
+      "f1_len": 0.6062602965403625,
+      "precision": 0.6008771929824561,
+      "recall": 0.3486005089058524,
+      "cer": 0.38581652569941444,
+      "hyp_words": 228,
+      "truncated": false,
+      "hidden_found": []
+     },
+     "easyocr": {
+      "excerpt": "obtain the @Ncis 3531. (3.55). 78.36) O JI and g. with E = 0 and C and Proposition",
+      "f1": 0.44200626959247646,
+      "f1_len": 0.5397350993377483,
+      "precision": 0.5755102040816327,
+      "recall": 0.35877862595419846,
+      "cer": 0.564736499674691,
+      "hyp_words": 245,
+      "truncated": false,
+      "hidden_found": []
+     },
+     "doctr": {
+      "excerpt": "1, and h II g? when k = 3 since q I 1/2, we Hence, using h II 9 when k II 2 after taking inro account the necessary and sufficient conditions (3.53), (3.55), (3.56) on 91 and 9o. Proposition",
+      "f1": 0.5688888888888889,
+      "f1_len": 0.7583212735166425,
+      "precision": 0.6808510638297872,
+      "recall": 0.48854961832061067,
+      "cer": 0.3734547820429408,
+      "hyp_words": 282,
+      "truncated": false,
+      "hidden_found": []
+     },
+     "paddleocr": {
+      "excerpt": "1, and h = g2 when k = 3 since q = 1/2, we obtain the faoging t after taking i account the necessary and sufficient conditions (3.53), (3.55), (3.56) on g1 and go. Proposition",
+      "f1": 0.7771428571428571,
+      "f1_len": 0.8202764976958525,
+      "precision": 0.8859934853420195,
+      "recall": 0.6921119592875318,
+      "cer": 0.2778139232270657,
+      "hyp_words": 307,
+      "truncated": false,
+      "hidden_found": []
+     },
+     "florence2": {
+      "excerpt": "1 and 1, and the g = 3 since q= 1/ 2, weobtain the Falding, g, after taking tago account the necessary and sufficient conditions(3,5), (3,55), (4:55), and after go.Proposition",
+      "f1": 0.4752475247524753,
+      "f1_len": 0.7387944358578052,
+      "precision": 0.676056338028169,
+      "recall": 0.366412213740458,
+      "cer": 0.41444372153545866,
+      "hyp_words": 213,
+      "truncated": false,
+      "hidden_found": []
+     },
+     "qwen2_5_vl_3b": {
+      "excerpt": "1, and h = g\u00b2 when k = 3 since q = 1/2, we obtain the following result after taking into account the necessary and sufficient conditions (3.53), (3.55), (3.56) on g\u2081 and g\u2080. Proposition",
+      "f1": 0.7575757575757577,
+      "f1_len": 0.873323397913562,
+      "precision": 0.8258258258258259,
+      "recall": 0.6997455470737913,
+      "cer": 0.23292127521145087,
+      "hyp_words": 333,
+      "truncated": false,
+      "hidden_found": [
+       "following",
+       "into",
+       "result"
+      ]
+     }
+    },
+    "ref_words": 393,
+    "hidden_words": [
+     "following",
+     "into",
+     "result"
+    ]
+   }
+  },
+  {
+   "example": 3,
+   "uid": "nontext/Black_Ink__1p0pct__10.tar_1501.05194.gz_manuscript_16_ori",
+   "auto": null,
+   "crop_box": [
+    124,
+    777,
+    596,
+    871
+   ],
+   "excerpt_tokens": 27,
+   "hidden_in_excerpt": 0,
+   "hidden_on_page": 0,
+   "hidden_words": [],
+   "occlusion_type": "Black_Ink",
+   "occlusion_density": "1p0pct",
+   "texts": {
+    "gt": [
+     [
+      "Figure",
+      ""
+     ],
+     [
+      "2:",
+      ""
+     ],
+     [
+      "Simulation",
+      ""
+     ],
+     [
+      "study.",
+      ""
+     ],
+     [
+      "Computational",
+      ""
+     ],
+     [
+      "time",
+      ""
+     ],
+     [
+      "(top),",
+      ""
+     ],
+     [
+      "adjusted",
+      ""
+     ],
+     [
+      "Rand",
+      ""
+     ],
+     [
+      "index",
+      ""
+     ],
+     [
+      "(middle)",
+      ""
+     ],
+     [
+      "and",
+      ""
+     ],
+     [
+      "proportion",
+      ""
+     ],
+     [
+      "of",
+      ""
+     ],
+     [
+      "correct",
+      ""
+     ],
+     [
+      "classi\ufb01cations",
+      ""
+     ],
+     [
+      "(bottom)",
+      ""
+     ],
+     [
+      "for",
+      ""
+     ],
+     [
+      "D",
+      ""
+     ],
+     [
+      "=",
+      ""
+     ],
+     [
+      "20",
+      ""
+     ],
+     [
+      "(left)",
+      ""
+     ],
+     [
+      "and",
+      ""
+     ],
+     [
+      "D",
+      ""
+     ],
+     [
+      "=",
+      ""
+     ],
+     [
+      "40",
+      ""
+     ],
+     [
+      "(right).",
+      ""
+     ]
+    ],
+    "models": {
+     "tesseract": {
+      "excerpt": "",
+      "f1": 0.0,
+      "f1_len": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "cer": 1.0,
+      "hyp_words": 0,
+      "truncated": false,
+      "hidden_found": []
+     },
+     "easyocr": {
+      "excerpt": "Figure Simulation study: Computational time (top). adjusted Rand index (middlle) aud proportiou of COFFO('( classifications (bottom) for D (left ) and D = 40 (right)",
+      "f1": 0.5245901639344263,
+      "f1_len": 0.6785714285714285,
+      "precision": 0.48484848484848486,
+      "recall": 0.5714285714285714,
+      "cer": 0.3045977011494253,
+      "hyp_words": 33,
+      "truncated": false,
+      "hidden_found": []
+     },
+     "doctr": {
+      "excerpt": "Computational time index Figure and 2: (middle) II 40 A Simulation (right). study. of correct classifications (top), (bottom) A Rand and proportion (left) 17 adjusted for II 20",
+      "f1": 0.39669421487603307,
+      "f1_len": 0.3902439024390244,
+      "precision": 0.25806451612903225,
+      "recall": 0.8571428571428571,
+      "cer": 3.1551724137931036,
+      "hyp_words": 93,
+      "truncated": false,
+      "hidden_found": []
+     },
+     "paddleocr": {
+      "excerpt": "Figure 2: Simulation study. Computational time (top), adjusted Rand index (middle) and proportion of correct classifications (bottom) for D = 20 (left) and D = 40 (right).",
+      "f1": 0.7088607594936709,
+      "f1_len": 0.7027027027027027,
+      "precision": 0.5490196078431373,
+      "recall": 1.0,
+      "cer": 0.4425287356321839,
+      "hyp_words": 51,
+      "truncated": false,
+      "hidden_found": []
+     },
+     "florence2": {
+      "excerpt": "(0.00)Figure 2: Simulation study. Computational time (top), adjusted Randindex (middle) and proportion of correct classifications (bottom) for D = 20(left) and D = 40 (right).17",
+      "f1": 0.75,
+      "f1_len": 0.7272727272727274,
+      "precision": 0.75,
+      "recall": 0.75,
+      "cer": 0.27011494252873564,
+      "hyp_words": 28,
+      "truncated": false,
+      "hidden_found": []
+     },
+     "qwen2_5_vl_3b": {
+      "excerpt": "Figure 2: Simulation study. Computational time (top), adjusted Rand index (middle) and proportion of correct classifications (bottom) for D = 20 (left) and D = 40 (right).",
+      "f1": 0.9818181818181818,
+      "f1_len": 0.9803921568627451,
+      "precision": 1.0,
+      "recall": 0.9642857142857143,
+      "cer": 0.017241379310344827,
+      "hyp_words": 27,
+      "truncated": false,
+      "hidden_found": []
+     }
+    },
+    "ref_words": 28,
+    "hidden_words": []
+   }
+  }
+ ]
+}

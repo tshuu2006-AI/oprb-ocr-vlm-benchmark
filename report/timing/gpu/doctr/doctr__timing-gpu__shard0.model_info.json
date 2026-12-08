@@ -1,0 +1,15 @@
+{
+  "model": "doctr",
+  "family": "OCR",
+  "display": "docTR (DBNet-R50+CRNN)",
+  "resolution": "1024x1024 det",
+  "note": "Mindee docTR: db_resnet50 detector + crnn_vgg16_bn recognizer; rotated boxes (assume_straight_pages=False) since rev 2.",
+  "load_sec": 12.5,
+  "device": "Tesla T4",
+  "peak_gpu_mem_gb": 1.23,
+  "torch": "2.11.0+cu130",
+  "engine_version": "1.2.0",
+  "archs": "db_resnet50+crnn_vgg16_bn",
+  "params_m": 44.3,
+  "weights_mb": 169.6
+}

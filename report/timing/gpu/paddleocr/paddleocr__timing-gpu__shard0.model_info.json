@@ -1,0 +1,15 @@
+{
+  "model": "paddleocr",
+  "family": "OCR",
+  "display": "PP-OCRv5 mobile",
+  "resolution": "native page",
+  "note": "PaddleOCR 3.x PP-OCRv5 mobile detector + English recognizer en_PP-OCRv5_mobile_rec (the model PaddleOCR picks for lang='en'; rev 1 used the Chinese-centric PP-OCRv5_mobile_rec).",
+  "load_sec": 9.6,
+  "engine_version": "paddle 3.2.0, paddleocr 3.8.0",
+  "device": "Tesla T4",
+  "models": "PP-OCRv5_mobile_det+en_PP-OCRv5_mobile_rec",
+  "mkldnn": true,
+  "cpu_threads": null,
+  "weights_mb": 12.4,
+  "peak_gpu_mem_gb": 0.1
+}

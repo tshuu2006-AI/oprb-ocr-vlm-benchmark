@@ -1,0 +1,16 @@
+{
+  "n_pages": 2500,
+  "sha1": "85e10bcbd36b",
+  "by_region": {
+    "text": 1666,
+    "nontext": 834
+  },
+  "by_occlusion_type": {
+    "White_Whitener": 427,
+    "White_Burnt": 426,
+    "Through_Stamp": 396,
+    "Sim": 396,
+    "Through_Dust": 427,
+    "Black_Ink": 428
+  }
+}

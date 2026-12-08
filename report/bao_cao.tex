@@ -1,0 +1,275 @@
+% Báo cáo LabOCR (tiếng Việt). Biên dịch: pdflatex bao_cao.tex (2 lần).
+% Số liệu: stats_vi.py -> stats.json -> make_tables.py -> tab_*.tex, plot_*.dat, macros.tex
+% Ảnh ví dụ + phân tích từ bị che: notebook Kaggle oprb_97_report_extras -> giải nén vào extras/ -> make_tables.py
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.45cm,top=1.5cm,bottom=1.4cm,headsep=6pt,footskip=14pt]{geometry}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathptmx}
+\usepackage[vietnamese]{babel}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,multirow,enumitem,tabularx}
+\usepackage[table]{xcolor}
+\usepackage[font=small,labelfont={bf,color=accent},skip=3pt]{caption}
+\usepackage[explicit]{titlesec}
+\usepackage{fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- colours (validated palette)
+\definecolor{accent}{HTML}{1F5FAD}
+\definecolor{navy}{HTML}{16263D}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{soft}{HTML}{EEF4FB}
+\definecolor{cOCR}{HTML}{257DE0}
+\definecolor{cVLM}{HTML}{F47230}
+\definecolor{cLen}{HTML}{00B894}
+\newcommand{\err}[1]{\textcolor[HTML]{C0392B}{#1}}
+\newcommand{\recw}[1]{\textcolor[HTML]{00875A}{\textbf{#1}}}     % hidden word recovered by a model
+\newcommand{\hidw}[1]{\textcolor[HTML]{D62828}{\underline{#1}}}  % GT word under the occluder
+
+% ---------------------------------------------------------------- layout
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\tabcolsep}{4pt}
+\setlist{nosep,leftmargin=1.1em,label=\textcolor{accent}{\scriptsize$\blacktriangleright$}}
+\setlength{\intextsep}{4pt plus 1pt minus 2pt}
+\setlength{\textfloatsep}{5pt plus 1pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.03}
+\titleformat{\section}{\normalfont\large\bfseries\color{navy}}
+  {}{0pt}{\colorbox{accent}{\color{white}\,\thesection\,}\hspace{6pt}#1\hspace{6pt}\textcolor{accent!35}{\leaders\hrule height 0.8pt\hfill}}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{accent}}{\thesubsection}{5pt}{#1}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\headrule}{\color{accent!40}\hrule height\headrulewidth}
+\fancyhead[L]{\footnotesize\color{ink2}LabOCR -- Nhận dạng văn bản trên trang bị che khuất (OPRB)}
+\fancyhead[R]{\footnotesize\color{ink2}Nguyễn Thắng Hữu -- 24122003}
+\fancyfoot[C]{\footnotesize\color{ink2}\thepage/\pageref{LastPage}}
+\newtcolorbox{keybox}[1]{enhanced,colback=soft,colframe=accent,boxrule=0pt,leftrule=3pt,arc=2pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,fonttitle=\bfseries\small,coltitle=accent,
+  title={#1},attach title to upper={\par\vspace{1pt}},fontupper=\small}
+% image or a placeholder (the crops are produced on Kaggle by oprb_97_report_extras)
+\newcommand{\qimg}[2]{\IfFileExists{extras/#2}{\includegraphics[#1]{extras/#2}}%
+  {\fcolorbox{ink2!40}{ink2!5}{\parbox[c][1.6cm][c]{\dimexpr\linewidth-8pt\relax}{\centering\tiny\color{ink2}chưa có\\\texttt{\detokenize{#2}}}}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\linespread{0.97}\input{macros.tex}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=3pt,left=2pt,right=2pt,top=6pt,bottom=6pt,halign=center]
+\color{white}
+{\Large\bfseries Lab 2: Đánh giá các mô hình OCR và VLM gọn nhẹ trên ảnh tài liệu bị che khuất}\\[3pt]
+Nguyễn Thắng Hữu -- 24122003 \quad|\quad Mã nguồn: \href{https://github.com/tshuu2006-AI/oprb-ocr-vlm-benchmark}{\color{white}\texttt{github.com/tshuu2006-AI/oprb-ocr-vlm-benchmark}}
+\end{tcolorbox}
+\vspace{-2pt}
+
+\section{Giới thiệu}
+Văn bản tài liệu thực tế thường bị che một phần bởi mực, con dấu, bụi hoặc bút xoá. Báo cáo đánh giá \textbf{zero-shot} 6 mô
+hình nhẹ trên tập test OPRB (\emph{Occluded Pages Restoration Benchmark}): 4 hệ OCR (Tesseract, EasyOCR, docTR, PP-OCRv5) và
+2 VLM (Florence-2, Qwen2.5-VL-3B), về độ chính xác, thời gian, vùng che, độ bền vững, ví dụ định tính và đánh đổi hiệu năng.
+
+\section{Thống kê dữ liệu}
+OPRB gồm các trang bài báo arXiv (nguồn DocBank) bị che ở vài vị trí. Tập test có 9.000 ảnh: 6.000 ảnh che \emph{vùng chữ}
+và 3.000 ảnh che \emph{vùng không chữ} (hình, bảng, công thức). Mô hình chỉ nhận ảnh bị che; GT (token, hộp bao, font, nhãn
+ngữ nghĩa) chỉ dùng để chấm. Vì giới hạn về phần cứng và thời gian, mọi mô hình chỉ chạy trên \textbf{cùng 2.500 trang cố định}, lấy mẫu phân tầng theo vùng $\times$ loại
+vật che (seed 42), thuộc \vPapers{} bài arXiv 2014--2018 (tối đa 6 trang/bài). Bốn trong 6 loại vật che có 3 mức mật độ (0,5\%,
+1\%, 2\% diện tích trang); \texttt{Sim} và \texttt{Through\_Stamp} không có. Đặc điểm của dữ liệu: ảnh đều hơi nghiêng
+(trung vị \vSkew$^\circ$, \vSkewHalf{} số trang nghiêng hơn 0,5$^\circ$, tối đa 5,2$^\circ$.
+token giữ chỗ \texttt{\#\#LTLine\#\#}/\texttt{\#\#LTFigure\#\#} của DocBank (42\% token GT ở vùng không chữ) được bỏ trước khi
+chấm; GT không chứa chữ trong hình, có \vCid{} token \texttt{(cid:$N$)} (glyph không giải mã được) và \vRevPages{} trang có chữ
+bị viết ngược (bảng xoay 90$^\circ$), những phần mà không mô hình nào khớp được.
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\rowcolors{3}{soft}{}
+\caption{Số trang của tập đánh giá theo vùng bị che, loại và mật độ vật che; độ dài GT (số từ/trang).}
+\label{tab:data}
+\input{tab_data.tex}
+\end{table}
+
+\section{Mô tả mô hình}
+\textbf{Các mô hình OCR} phát hiện vùng chữ rồi nhận dạng từng vùng; hộp chữ được xếp theo thứ tự đọc bằng cùng một heuristic
+nhận biết cột (\vDeskew); riêng Tesseract dùng bộ phân tích bố cục của chính nó. \textbf{Các VLM} sinh trực tiếp bản ghi bằng
+greedy decoding: Florence-2 dùng tác vụ \texttt{<OCR>}, Qwen dùng prompt của notebook mẫu \emph{``Transcribe all text visible on
+this document page in natural reading order\ldots{} do not invent text that you cannot read.''}
+\begin{table}[h]
+\centering\scriptsize\rowcolors{2}{soft}{}
+\caption{Các mô hình (trọng số có sẵn, zero-shot). ``Trọng số'' là dung lượng checkpoint tải về. $^\ast$Qwen được lượng tử NF4 khi nạp (3,5\,GB VRAM). $^\ddagger$docTR chạy \vNCpuDoctr{} trang trên CPU và \vNGpuDoctr{} trang trên T4 (hai phiên Kaggle); F1 hai phần như nhau (\vFCpuDoctr/\vFGpuDoctr).}
+\label{tab:models}
+\begin{tabularx}{\linewidth}{@{}llLrrll@{}}
+\toprule
+Mô hình & Họ & Kiến trúc / cấu hình & Tham số & Trọng số & Đầu vào & Phần cứng, batch \\
+\midrule
+Tesseract 5.3.4 & OCR & bố cục riêng + LSTM nhận dạng dòng (\texttt{eng} tessdata\_fast, OEM 1, PSM 3) & -- & 4\,MB & ảnh gốc & 1 nhân CPU, 1 \\
+EasyOCR 1.7.2 & OCR & CRAFT (phát hiện) + CRNN ResNet--BiLSTM--CTC (\texttt{english\_g2}) & 22\,M & 108\,MB & cạnh $\le$2.560\,px & 1 nhân CPU, 1 \\
+docTR 1.2.0 & OCR & DBNet-ResNet50 + CRNN-VGG16-BN, \vDoctrBox{} & \vParDoctr{} & \vMBDoctr{} & 1.024$^2$ (phát hiện) & 1 nhân CPU / T4$^\ddagger$, 2 \\
+PP-OCRv5 mobile & OCR & PP-OCRv5 mobile det + \vPaddleRec{} & -- & \vMBPaddle{} & ảnh gốc (cạnh $\le$4.000) & 1 nhân CPU, 1 \\
+Florence-2-base & VLM & DaViT + bộ giải mã kiểu BART, $\le$1.024 token\vLoopFlor{} & 231\,M & 442\,MB & 768$^2$\,px (méo tỉ lệ) & T4, 8 \\
+Qwen2.5-VL-3B & VLM & ViT độ phân giải động + LLM Qwen2.5, NF4 4-bit, $\le$2.048 token\vLoopQwen{} & 3,75\,B & 7,2\,GB$^\ast$ & $\le$1\,MP & T4, 4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Kết quả thực nghiệm}
+\textbf{Thiết lập.} Chạy trên Kaggle; văn bản chuẩn hoá NFKC, chữ thường. CER/WER = khoảng cách Levenshtein chia độ dài GT,
+trung bình theo trang. P/R/F1 so khớp \emph{bag of words} (không phụ thuộc thứ tự đọc), tách từ theo khoảng trắng (\emph{chặt});
+F1\textsubscript{nl} (\emph{nới lỏng}) bỏ dấu câu và ký hiệu trước khi tách. Khoảng tin cậy (KTC) 95\%: bootstrap theo trang.
+\vFlorLoopNote\texttt{annots} chỉ dùng để phân tích sau, không đưa vào mô hình.
+
+\subsection{Kết quả định lượng}
+\begin{table}[h]
+\centering\footnotesize\rowcolors{2}{soft}{}
+\caption{Kết quả trên 2.500 trang (trung bình theo trang; 4 OCR chạy trên CPU, 2 VLM trên T4). CER\textsubscript{tv} = CER trung vị,
+F1\textsubscript{nl} = F1 nới lỏng. \textbf{Đậm} = tốt nhất. Cắt \% = tỉ lệ trang chạm giới hạn token đầu ra.
+$^\ddagger$Phần chạy CPU; trên T4: \vLatGpuDoctr\,s/trang. s/trang\textsubscript{T4}: đo lại trên \vTN{} trang, cùng 1 GPU T4, batch 1
+(Mục~\ref{sec:eff}).}
+\label{tab:main}
+\input{tab_main.tex}
+\end{table}
+\begin{itemize}
+\item \textbf{Xếp hạng phụ thuộc cách tách từ.} PP-OCRv5 dẫn đầu ở cả hai cách chấm (hơn Qwen \vPQdiff{} theo F1 gốc,
+\vPQLdiff{} theo F1 nới lỏng; tốt nhất trên \vBestPaddle{} số trang theo F1 gốc), nhưng thứ hạng giữa docTR và Qwen thì không. Với F1 gốc docTR hơn Qwen \vDQdiff{} (KTC [\vDQlo; \vDQhi]) và tốt hơn trên
+\vDQwin{} số trang. Với F1 nới lỏng, chênh lệch còn \vDQLdiff{} và Qwen tốt hơn trên \vDQLqwin{} số trang; trên \vDQLNn{} trang
+Qwen không bị cắt, Qwen tốt hơn trên \vDQLNqwin. Phần lớn khoảng cách theo F1 gốc đến từ dấu câu và ký hiệu dính vào từ.
+\item \textbf{CER/WER cao ở mọi mô hình} một phần vì GT xếp token xen kẽ giữa hai cột (Hình~\ref{fig:qual}, ví dụ 1), nên F1 là
+độ đo xếp hạng chính. CER trung bình còn nhạy với trang ít chữ: một trang có GT chỉ \vOutRef{} từ nhưng \vOutModel{} sinh
+chuỗi rác (CER \vOutCER), riêng trang này góp \vOutContrib{} vào CER trung bình của \vOutModel{} (\vOutContribOthers{} ở mô hình
+khác), nên Bảng~\ref{tab:main} có thêm CER trung vị.\BangText
+\item \textbf{\PRText}: lỗi chủ yếu là thiếu từ. Chấm nới lỏng làm F1 tăng \vGainRange, nhiều nhất ở \vGainMaxName{}
+(\vGainMax), tức mô hình hay dính dấu câu hoặc các từ vào nhau. Tesseract trả về rỗng ở \vEmptyTess{} trang (có trang
+\vEmptyMaxTess{} từ GT).
+\item \textbf{Giới hạn token ảnh hưởng VLM}: \vTruncFlor{} số trang của Florence-2 chạm trần 1.024 token (\vTruncNineFlor{} ở
+trang $\ge$900 từ), F1 trên các trang đó chỉ \vTruncFFlor{} (\vNoTruncFFlor{} ở phần còn lại). Qwen bị cắt ở \vTruncQwen{} số
+trang (F1 \vTruncFQwen).
+\end{itemize}
+
+\subsection{Vùng chữ và vùng không chữ}
+Mục này thực hiện đánh giá và phân tích ảnh hưởng từ đặc tính của các trang có vật che ở vùng chữ (text) và các trang có vật che ở vùng không chữ (nontext).
+\begin{table}[h]
+\centering\footnotesize\rowcolors{3}{soft}{}
+\caption{Vật che trên vùng chữ (1.666 trang) và vùng không chữ (834 trang, ``K.chữ''). $\Delta$ = vùng không chữ $-$ vùng chữ.}
+\label{tab:region}
+\input{tab_region.tex}
+\end{table}
+\RegionText{} Nội dung trang giải thích phần lớn khác biệt: \LabelText{} Tuy nhiên, trang có vật che ở vùng có chữ bị che kín ít từ hơn
+(\vHidText{} của text so với \vHidNontext{} số từ GT của nontext) nguyên nhân vì vật che đè tràn sang văn bản/chú thích/bảng ở các trang nontext và tỉ lệ trang nontext nhỏ hơn so với trang text. Recall văn bản thường của VLM giảm ở đó (Qwen \vBodyQwenT$\to$\vBodyQwenN,
+Florence-2 \vBodyFlorT$\to$\vBodyFlorN); F1 cao hơn ở vùng không chữ chủ yếu vì trang vùng chữ nhiều ký hiệu toán tách rời gây khó khăn cho OCR.
+
+\subsection{Độ bền vững theo loại và mật độ vật che}
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\caption{F1 theo loại và mật độ vật che. Màu ô thể hiện độ lệch so với trung bình của hàng:
+\colorbox[HTML]{ADCEF3}{\strut cao hơn}/\colorbox[HTML]{FBC6AB}{\strut thấp hơn} (đậm nhất khi lệch $\ge$0,03).
+\textbf{Đậm}/\underline{gạch chân} = tốt/kém nhất của hàng. $p$ = Kruskal--Wallis (\textbf{đậm} khi $p<0{,}05$).
+Cột ``không'' (Sim và Con dấu) không phải một mức mật độ nên không tô màu và không có trong kiểm định. Hàng CER: trung bình CER
+trung vị của 6 mô hình.}
+\label{tab:robust}
+\input{tab_robust.tex}
+\end{table}
+\begin{figure}[h]
+\begin{minipage}[c]{0.5\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=6.1cm, height=3.6cm, bar width=6.5pt, y dir=reverse, xmin=0, xmax=58,
+  ytick=data, yticklabels from table={plot_var.dat}{name}, tick label style={font=\scriptsize},
+  xlabel={\% phương sai F1 (6 mô hình $\times$ 2.500 trang)}, label style={font=\scriptsize},
+  nodes near coords={\pgfmathprintnumber[fixed,precision=2,use comma]{\pgfplotspointmeta}\%},
+  nodes near coords style={font=\scriptsize, color=ink2}, enlarge y limits=0.12,
+  axis line style={draw=ink2}, xmajorgrids, grid style={draw=gray!25}, /pgf/number format/use comma]
+\addplot[fill=cOCR, draw=none] table[x=pct, y expr=\coordindex] {plot_var.dat};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Phân rã phương sai F1 của trang. Loại, mật độ và vùng che là thuộc tính của trang (nằm trong ``Trang'').
+$^\dagger$Chỉ trên 4 loại có mức mật độ.}
+\label{fig:var}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}
+\centering\footnotesize
+\captionof{table}{Recall (gộp theo từ, chấm nới lỏng, từ $\ge$3 ký tự) trên từ chỉ xuất hiện ở phần \emph{nhìn thấy} và từ chỉ
+nằm \emph{dưới vật che} (\vHidWords{} từ, đối chiếu \texttt{gt} với \texttt{annots})\vOccFullNote. Định nghĩa khác
+Bảng~\ref{tab:main}.}
+\label{tab:occ}
+\input{tab_occ.tex}
+\end{minipage}
+\end{figure}
+\begin{itemize}
+\item \textbf{Ảnh hưởng của vật che rất nhỏ.} Trong một mô hình, F1 giữa các loại che chỉ chênh \vTypeSpread, còn giữa các mô
+hình là \vModelRange. \KWText{} Loại che giải thích \vVarType{} phương sai F1, mật độ \vVarDens, vùng che \vVarRegion, so với
+\vVarPage{} của \emph{trang} và \vVarModel{} của \emph{mô hình} (Hình~\ref{fig:var}); trang khó với mô hình này cũng khó với mô
+hình khác.
+\item \textbf{Xu hướng nhỏ.} \TrendText{}
+\item \textbf{Vì sao ảnh hưởng nhỏ?} \OccText. Chưa loại trừ được việc Qwen đã \emph{ghi nhớ} các bài arXiv 2014--2018 khi
+tiền huấn luyện.
+\end{itemize}
+
+\subsection{Ví dụ định tính}
+\newcommand{\qrow}[4]{% #1 = example number, #2 = header, #3 = crop height, #4 = text
+  \noindent\begin{minipage}[c]{1.6cm}\qimg{width=1.6cm}{qual_page_#1.png}\end{minipage}\hspace{4pt}%
+  \begin{minipage}[c]{6.6cm}\centering\qimg{width=6.6cm,height=#3,keepaspectratio}{qual_crop_#1.png}\end{minipage}\hspace{6pt}%
+  \begin{minipage}[c]{\dimexpr\linewidth-8.6cm\relax}\raggedright\scriptsize{\color{accent}\textbf{Ví dụ #1}} -- #2\par #4\end{minipage}\par\vspace{3pt}}
+\begin{figure}[!htb]
+\qrow{1}{\QualHeadA}{2.0cm}{\QualBodyA}
+\qrow{2}{\QualHeadB}{2.0cm}{\QualBodyB}
+\qrow{3}{\QualHeadC}{1.4cm}{\QualBodyC}
+\caption{\QualCaption}
+\label{fig:qual}
+\end{figure}
+
+\subsection{Hiệu năng và đánh đổi}\label{sec:eff}
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=3.2cm},
+  height=3.25cm, tick label style={font=\scriptsize}, label style={font=\footnotesize},
+  title style={font=\footnotesize\bfseries, at={(0,1)}, anchor=south west},
+  /pgf/number format/use comma, grid=major, grid style={draw=gray!25}, axis line style={draw=ink2}]
+\nextgroupplot[width=8.4cm, xmode=log, xmin=0.25, xmax=110, ymin=0.3, ymax=0.86, ytick={0.3,0.4,0.5,0.6,0.7,0.8},
+  xlabel={giây/trang (thang log; 1 GPU T4, batch 1; Tesseract: 1 nhân CPU)}, ylabel={F1},
+  title={(a) Độ chính xác và thời gian}]
+\addplot[only marks, mark=*, mark size=2.6pt, color=cOCR] table[x=lat, y=f1] {plot_ocr.dat};
+\GpuPoints
+\addplot[only marks, mark=*, mark size=2.6pt, color=cVLM] table[x=lat, y=f1] {plot_vlm.dat};
+\begin{scope}[every node/.style={font=\scriptsize, inner sep=2pt}]
+\input{plot_labels.tex}
+\end{scope}
+\nextgroupplot[width=6.4cm, xbar, bar width=4pt, xmin=0, xmax=\vFmax, y dir=reverse,
+  ytick=data, yticklabels from table={plot_f1len.dat}{name}, ymajorgrids=false, enlarge y limits=0.1,
+  xlabel={F1}, title={(b) F1 \textcolor{ink2}{gốc} và \textcolor{cLen}{nới lỏng}}]
+\addplot[fill=ink2!70, draw=none] table[x=f1, y expr=\coordindex] {plot_f1len.dat};
+\addplot[fill=cLen, draw=none] table[x=f1len, y expr=\coordindex] {plot_f1len.dat};
+\end{groupplot}
+\end{tikzpicture}
+\vspace{-4pt}
+\caption{(a) F1 (2.500 trang) theo thời gian/trang đo lại trên cùng phần cứng (\vTN{} trang)
+(\textcolor{cOCR}{xanh} = OCR, \textcolor{cVLM}{cam} = VLM). (b) F1 gốc và nới lỏng.}
+\label{fig:eff}
+\end{figure}
+CPU và GPU không cùng chi phí nên đánh đổi xét trong từng nhóm: EasyOCR bị PP-OCRv5 vượt cả tốc độ lẫn độ chính xác; Qwen chính
+xác hơn Florence-2 nhiều nhưng chậm hơn khoảng \vQwenFlorRatio{} lần. Để so sánh công bằng, em thí nghiệm đo lại trên cùng phần cứng
+(\vTN{} trang đầu, 1 GPU T4, batch 1, từng mô hình lần lượt; Tesseract: 1 nhân CPU); F1 gần như trùng lần chạy chính (lệch
+$\le$\vTFdiffOCR{} với OCR, $\le$\vTFdiffVLM{} với VLM). Trên GPU, OCR nhanh hơn CPU \vTGpuGain{} lần và \textbf{PP-OCRv5 vừa nhanh
+nhất vừa chính xác nhất} (\vTLatPaddle\,s/trang; docTR \vTLatDoctr, EasyOCR \vTLatEasy); Florence-2 \vTLatFlor\,s/trang (batch 8: \vLatFlor), Qwen \vTLatQwen\,s/trang, chậm hơn PP-OCRv5 khoảng \vTQwenPaddle{} lần. Kích thước không quyết định độ chính xác: PP-OCRv5 chỉ \vMBPaddle{} mà chính xác
+nhất. Thời gian OCR tăng theo lượng chữ (tương quan với số từ GT
+$r$ = \vCorrOCR) vì nhận dạng từng hộp; với VLM tương quan yếu (Florence-2 \vCorrFlor, Qwen \vCorrQwen).
+
+\section{Kết luận}
+{\centering\footnotesize\rowcolors{2}{soft}{}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.6cm}p{3.3cm}L@{}}
+\toprule
+\multicolumn{1}{@{}l}{Nhu cầu} & Đề xuất & Lý do \\
+\midrule
+Độ chính xác cao, CPU/GPU & \textbf{PP-OCRv5} & F1 \vFPaddle{} (nới lỏng \vFLPaddle), tốt nhất ở mọi độ đo chính xác và trên \vBestPaddle{} số trang (F1 gốc); \vLatPaddle\,s/trang trên CPU, \vTLatPaddle\,s/trang trên T4 (nhanh nhất), \vMBPaddle{} \\
+Có GPU, cần khôi phục chữ bị che & \textbf{Qwen2.5-VL-3B} (NF4) & F1 \vFQwen{} (nới lỏng \vFLQwen), tìm lại \vHidQwen{} từ bị che, đọc theo thứ tự tự nhiên; khoảng \vLatQwen\,s/trang, có rủi ro bị cắt hoặc sinh rác \\
+Nhanh trên CPU & \textbf{Tesseract} & \vLatTess\,s/trang, F1 \vFTess, chỉ 4\,MB \\
+OCR thứ hai, chỉ cần PyTorch & \textbf{docTR} & F1 \vFDoctr{} (nới lỏng \vFLDoctr); \vTLatDoctr\,s/trang trên T4 nhưng \vLatDoctr\,s/trang trên CPU \\
+Không khuyến nghị & Florence-2, EasyOCR & Florence-2 bị trần 1.024 token và méo ảnh 768$^2$; EasyOCR bị PP-OCRv5 vượt trên mọi chỉ số \\
+\bottomrule
+\end{tabularx}\par}
+Chỉ khoảng 1\% số từ bị che nên \textbf{độ khó nằm ở trang (công thức, bố cục) chứ không ở vật che}; OCR gần như không đọc lại
+được từ bị che còn Qwen thì có, nên hướng tiếp theo là kết hợp OCR (chữ nhìn thấy) với VLM (từ bị che). \emph{Hạn chế:} 2.500
+trang từ \vPapers{} bài (không độc lập hẳn); xếp hạng nhạy với cách tách từ; chưa loại trừ khả năng Qwen ghi nhớ dữ liệu.
+\end{document}

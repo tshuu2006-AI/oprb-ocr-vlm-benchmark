@@ -1,0 +1,7 @@
+name f1 f1len
+{Tesseract 5 (LSTM)} 0.5328 0.5969
+{EasyOCR} 0.3600 0.4461
+{docTR} 0.7273 0.7923
+{PP-OCRv5 mobile} 0.7798 0.8356
+{Florence-2-base} 0.3851 0.4777
+{Qwen2.5-VL-3B (NF4)} 0.6989 0.7872

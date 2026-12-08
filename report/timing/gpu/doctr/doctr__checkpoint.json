@@ -1,0 +1,28 @@
+{
+  "model": "doctr",
+  "sessions": [
+    {
+      "session": "timing-gpu",
+      "started": "2026-12-08 13:08:02",
+      "device": "gpu",
+      "workers": 1,
+      "pages_at_start": 0,
+      "pages_now": 100,
+      "ended": "2026-12-08 13:10:57"
+    }
+  ],
+  "fingerprint": "3a0ee00380d8",
+  "settings": {
+    "model": "doctr",
+    "metric_version": 1,
+    "archs": [
+      "db_resnet50",
+      "crnn_vgg16_bn"
+    ],
+    "rev": 2
+  },
+  "n_selected": 100,
+  "n_done": 100,
+  "complete": true,
+  "updated": "2026-12-08 13:10:57"
+}

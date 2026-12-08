@@ -1,0 +1,34 @@
+{
+  "model": "qwen2_5_vl_3b",
+  "sessions": [
+    {
+      "session": "timing-gpu",
+      "started": "2026-12-08 13:19:18",
+      "device": "gpu",
+      "workers": 1,
+      "pages_at_start": 0,
+      "pages_now": 100,
+      "ended": "2026-12-08 14:50:33"
+    }
+  ],
+  "fingerprint": "54d67789d014",
+  "settings": {
+    "model": "qwen2_5_vl_3b",
+    "metric_version": 1,
+    "hf_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "max_new_tokens": 2048,
+    "quant": "4bit",
+    "max_visual_tokens": 1280,
+    "prompt": "Transcribe all text visible on this document page in natural reading order. Return only the transcription, without introductory text or explanations. Do not describe the page, and do not invent text that you cannot read.",
+    "loop_stop": {
+      "period": 100,
+      "span": 128,
+      "repeats": 3,
+      "every": 16
+    }
+  },
+  "n_selected": 100,
+  "n_done": 100,
+  "complete": true,
+  "updated": "2026-12-08 14:50:33"
+}

@@ -1,0 +1,14 @@
+{
+  "model": "easyocr",
+  "family": "OCR",
+  "display": "EasyOCR (CRAFT+CRNN)",
+  "resolution": "canvas 2560 px",
+  "note": "CRAFT text detector + CRNN (ResNet+BiLSTM+CTC) recognizer.",
+  "load_sec": 14.6,
+  "device": "Tesla T4",
+  "peak_gpu_mem_gb": 0.61,
+  "torch": "2.11.0+cu130",
+  "engine_version": "1.7.2",
+  "params_m": 24.6,
+  "weights_mb": 108.4
+}

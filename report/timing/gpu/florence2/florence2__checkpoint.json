@@ -1,0 +1,25 @@
+{
+  "model": "florence2",
+  "sessions": [
+    {
+      "session": "timing-gpu",
+      "started": "2026-12-08 13:11:48",
+      "device": "gpu",
+      "workers": 1,
+      "pages_at_start": 0,
+      "pages_now": 100,
+      "ended": "2026-12-08 13:19:18"
+    }
+  ],
+  "fingerprint": "a0559e4b1eec",
+  "settings": {
+    "model": "florence2",
+    "metric_version": 1,
+    "hf_id": "florence-community/Florence-2-base",
+    "max_new_tokens": 1024
+  },
+  "n_selected": 100,
+  "n_done": 100,
+  "complete": true,
+  "updated": "2026-12-08 13:19:18"
+}

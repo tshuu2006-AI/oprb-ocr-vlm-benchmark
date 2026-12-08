@@ -1,0 +1,8 @@
+name, driver_version, memory.total [MiB]
+Tesla T4, 580.178.04, 15360 MiB
+Tesla T4, 580.178.04, 15360 MiB
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) CPU @ 2.00GHz
+Thread(s) per core:                      2
+               total        used        free      shared  buff/cache   available
+Mem:              31           1           1           0          28          29

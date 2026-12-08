@@ -1,0 +1,48 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# IDEs & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# Local compressed archives (already extracted into report/extras & report/timing)
+*.zip
+*.tar.gz
+
+# Local drafts, rev 1 backups, scratch files (kept on disk, not pushed to GitHub)
+testing.ipynb
+oprb_report/
+skills/
+report/extras_rev1/
+report/bao_cao_v1.tex
+report/bao_cao_v2.tex
+report/bao_cao_v3.*
+report/bao_cao_v4.*
+report/plot_errors.dat
+
+# Downloaded OPRB dataset & raw inference outputs (if run locally)
+oprb_data/
+oprb_results/
+oprb_timing/
+oprb_report_extras/

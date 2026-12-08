@@ -1,0 +1,12 @@
+{
+  "model": "tesseract",
+  "family": "OCR",
+  "display": "Tesseract (LSTM)",
+  "resolution": "native page",
+  "note": "Classical engine with its own page-layout analysis; LSTM line recognizer (eng).",
+  "load_sec": 1.0,
+  "engine_version": "5.3.4",
+  "weights_mb": 3.9,
+  "device": "cpu (1 thread / worker)",
+  "config": "--oem 1 --psm 3"
+}

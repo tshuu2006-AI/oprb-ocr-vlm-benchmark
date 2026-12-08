@@ -1,0 +1,13 @@
+\begin{tabular}{@{}lrrrrrrrcrrr@{}}
+\toprule
+Mô hình & CER$\downarrow$ & CER\textsubscript{tv}$\downarrow$ & WER$\downarrow$ & P$\uparrow$ & R$\uparrow$ & F1$\uparrow$ & F1\textsubscript{nl}$\uparrow$ & KTC 95\% của F1 & s/trang$\downarrow$ & s/trang\textsubscript{T4}$\downarrow$ & Truncated \% \\
+\midrule
+Tesseract 5 (LSTM) & 0,478 & 0,454 & 0,651 & 0,645 & 0,472 & 0,533 & 0,597 & [0,526; 0,541] & \textbf{2,42} (CPU) & 1,29 (CPU) & -- \\
+EasyOCR & 0,523 & 0,499 & 0,796 & 0,432 & 0,315 & 0,360 & 0,446 & [0,354; 0,366] & 31,44 (CPU) & 2,43 & -- \\
+docTR & 0,327 & 0,253 & 0,464 & 0,789 & 0,690 & 0,727 & 0,792 & [0,721; 0,734] & 89,83 (CPU)$^\ddagger$ & 1,56 & -- \\
+PP-OCRv5 mobile & \textbf{0,299} & \textbf{0,218} & \textbf{0,404} & \textbf{0,850} & \textbf{0,735} & \textbf{0,780} & \textbf{0,836} & [0,774; 0,786] & 14,48 (CPU) & \textbf{0,36} & -- \\
+\midrule
+Florence-2-base & 0,634 & 0,571 & 0,801 & 0,509 & 0,323 & 0,385 & 0,478 & [0,377; 0,392] & \textbf{1,31} (T4) & 4,01 & 21,2 \\
+Qwen2.5-VL-3B (NF4) & 0,646 & 0,409 & 0,517 & 0,797 & 0,644 & 0,699 & 0,787 & [0,691; 0,707] & 30,83 (T4) & 53,86 & 2,6 \\
+\bottomrule
+\end{tabular}

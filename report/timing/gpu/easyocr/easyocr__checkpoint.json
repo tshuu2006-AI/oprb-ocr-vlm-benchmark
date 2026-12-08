@@ -1,0 +1,23 @@
+{
+  "model": "easyocr",
+  "sessions": [
+    {
+      "session": "timing-gpu",
+      "started": "2026-12-08 13:03:27",
+      "device": "gpu",
+      "workers": 1,
+      "pages_at_start": 0,
+      "pages_now": 100,
+      "ended": "2026-12-08 13:08:02"
+    }
+  ],
+  "fingerprint": "81709793861e",
+  "settings": {
+    "model": "easyocr",
+    "metric_version": 1
+  },
+  "n_selected": 100,
+  "n_done": 100,
+  "complete": true,
+  "updated": "2026-12-08 13:08:02"
+}

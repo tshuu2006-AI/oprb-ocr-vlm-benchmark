@@ -1,0 +1,221 @@
+\newcommand{\OccText}{Chỉ 1,0\% số từ GT thực sự bị che (0,7/1,0/1,8\% ở mật độ 0,5/1/2\%); con dấu và bụi gần như không che từ nào (chữ vẫn nhìn xuyên qua), nên recall giảm tối đa khoảng 0,01. Trên những từ \emph{chỉ} nằm dưới vật che (Bảng~\ref{tab:occ}), Qwen tìm lại được 32,6\% (KTC [0,31; 0,35]), còn các mô hình khác chỉ 1,4--3,1\% (Qwen trên Sim: 38,2\%), dù prompt yêu cầu không bịa chữ: mô hình ngôn ngữ của Qwen có lẽ đoán lại từ bị che theo ngữ cảnh}
+\newcommand{\LabelText}{trang vùng chữ có nhiều công thức hơn (7,9\% so với 3,8\% số từ GT), mà công thức gần như không đọc được (recall 0,07--0,28, so với 0,41--0,89 ở văn bản thường), còn trang không chữ có nhiều chú thích hình (13,1\%), vốn dễ đọc. }
+\newcommand{\vOccFullNote}{; chỉ 36/12.632 token bị che một phần}
+\newcommand{\vHidWords}{2.203}
+\newcommand{\vHidSim}{38,2\%}
+\newcommand{\vHidNontext}{1,1\%}
+\newcommand{\vHidText}{0,9\%}
+\newcommand{\vBodyTessT}{0,642}
+\newcommand{\vBodyTessN}{0,595}
+\newcommand{\vBodyEasyT}{0,457}
+\newcommand{\vBodyEasyN}{0,387}
+\newcommand{\vBodyDoctrT}{0,887}
+\newcommand{\vBodyDoctrN}{0,879}
+\newcommand{\vBodyPaddleT}{0,893}
+\newcommand{\vBodyPaddleN}{0,890}
+\newcommand{\vBodyFlorT}{0,442}
+\newcommand{\vBodyFlorN}{0,332}
+\newcommand{\vBodyQwenT}{0,835}
+\newcommand{\vBodyQwenN}{0,739}
+\newcommand{\vFTess}{0,533}
+\newcommand{\vFLTess}{0,597}
+\newcommand{\vPTess}{0,645}
+\newcommand{\vRTess}{0,472}
+\newcommand{\vCERTess}{0,478}
+\newcommand{\vCERtvTess}{0,454}
+\newcommand{\vWERTess}{0,651}
+\newcommand{\vLatTess}{2,42}
+\newcommand{\vTruncTess}{0,0\%}
+\newcommand{\vGainTess}{$+$0,064}
+\newcommand{\vBestTess}{0,4\%}
+\newcommand{\vBestLTess}{0,4\%}
+\newcommand{\vRatioTess}{0,73}
+\newcommand{\vZeroTess}{24}
+\newcommand{\vCITess}{[0,526; 0,541]}
+\newcommand{\vFEasy}{0,360}
+\newcommand{\vFLEasy}{0,446}
+\newcommand{\vPEasy}{0,432}
+\newcommand{\vREasy}{0,315}
+\newcommand{\vCEREasy}{0,523}
+\newcommand{\vCERtvEasy}{0,499}
+\newcommand{\vWEREasy}{0,796}
+\newcommand{\vLatEasy}{31,44}
+\newcommand{\vTruncEasy}{0,0\%}
+\newcommand{\vGainEasy}{$+$0,086}
+\newcommand{\vBestEasy}{0,1\%}
+\newcommand{\vBestLEasy}{0,0\%}
+\newcommand{\vRatioEasy}{0,73}
+\newcommand{\vZeroEasy}{3}
+\newcommand{\vCIEasy}{[0,354; 0,366]}
+\newcommand{\vFDoctr}{0,727}
+\newcommand{\vFLDoctr}{0,792}
+\newcommand{\vPDoctr}{0,789}
+\newcommand{\vRDoctr}{0,690}
+\newcommand{\vCERDoctr}{0,327}
+\newcommand{\vCERtvDoctr}{0,253}
+\newcommand{\vWERDoctr}{0,464}
+\newcommand{\vLatDoctr}{89,83}
+\newcommand{\vTruncDoctr}{0,0\%}
+\newcommand{\vGainDoctr}{$+$0,065}
+\newcommand{\vBestDoctr}{3,4\%}
+\newcommand{\vBestLDoctr}{5,1\%}
+\newcommand{\vRatioDoctr}{0,89}
+\newcommand{\vZeroDoctr}{1}
+\newcommand{\vCIDoctr}{[0,721; 0,734]}
+\newcommand{\vFPaddle}{0,780}
+\newcommand{\vFLPaddle}{0,836}
+\newcommand{\vPPaddle}{0,850}
+\newcommand{\vRPaddle}{0,735}
+\newcommand{\vCERPaddle}{0,299}
+\newcommand{\vCERtvPaddle}{0,218}
+\newcommand{\vWERPaddle}{0,404}
+\newcommand{\vLatPaddle}{14,48}
+\newcommand{\vTruncPaddle}{0,0\%}
+\newcommand{\vGainPaddle}{$+$0,056}
+\newcommand{\vBestPaddle}{74,7\%}
+\newcommand{\vBestLPaddle}{59,2\%}
+\newcommand{\vRatioPaddle}{0,88}
+\newcommand{\vZeroPaddle}{0}
+\newcommand{\vCIPaddle}{[0,774; 0,786]}
+\newcommand{\vFFlor}{0,385}
+\newcommand{\vFLFlor}{0,478}
+\newcommand{\vPFlor}{0,509}
+\newcommand{\vRFlor}{0,323}
+\newcommand{\vCERFlor}{0,634}
+\newcommand{\vCERtvFlor}{0,571}
+\newcommand{\vWERFlor}{0,801}
+\newcommand{\vLatFlor}{1,31}
+\newcommand{\vTruncFlor}{21,2\%}
+\newcommand{\vGainFlor}{$+$0,093}
+\newcommand{\vBestFlor}{0,2\%}
+\newcommand{\vBestLFlor}{0,2\%}
+\newcommand{\vRatioFlor}{0,64}
+\newcommand{\vZeroFlor}{25}
+\newcommand{\vCIFlor}{[0,377; 0,392]}
+\newcommand{\vFQwen}{0,699}
+\newcommand{\vFLQwen}{0,787}
+\newcommand{\vPQwen}{0,797}
+\newcommand{\vRQwen}{0,644}
+\newcommand{\vCERQwen}{0,646}
+\newcommand{\vCERtvQwen}{0,409}
+\newcommand{\vWERQwen}{0,517}
+\newcommand{\vLatQwen}{30,83}
+\newcommand{\vTruncQwen}{2,6\%}
+\newcommand{\vGainQwen}{$+$0,088}
+\newcommand{\vBestQwen}{21,4\%}
+\newcommand{\vBestLQwen}{35,1\%}
+\newcommand{\vRatioQwen}{0,84}
+\newcommand{\vZeroQwen}{21}
+\newcommand{\vCIQwen}{[0,691; 0,707]}
+\newcommand{\vLatGpuDoctr}{2,30}
+\newcommand{\vNCpuDoctr}{1.810}
+\newcommand{\vNGpuDoctr}{690}
+\newcommand{\vFCpuDoctr}{0,727}
+\newcommand{\vFGpuDoctr}{0,728}
+\newcommand{\vTruncFFlor}{0,216}
+\newcommand{\vNoTruncFFlor}{0,430}
+\newcommand{\vTruncNineFlor}{64,4\%}
+\newcommand{\vLoopFlor}{}
+\newcommand{\vTruncFQwen}{0,480}
+\newcommand{\vNoTruncFQwen}{0,705}
+\newcommand{\vEmptyTess}{19}
+\newcommand{\vEmptyMaxTess}{1.076}
+\newcommand{\vGainRange}{0,056--0,093}
+\newcommand{\vGainMaxName}{Florence-2}
+\newcommand{\vGainMax}{$+$0,093}
+\newcommand{\vDQdiff}{$+$0,028}
+\newcommand{\vDQlo}{0,023}
+\newcommand{\vDQhi}{0,034}
+\newcommand{\vDQwin}{54,1\%}
+\newcommand{\vDQqwin}{45,8\%}
+\newcommand{\vDQn}{2.500}
+\newcommand{\vDQLdiff}{$+$0,005}
+\newcommand{\vDQLlo}{-0,001}
+\newcommand{\vDQLhi}{0,011}
+\newcommand{\vDQLwin}{40,6\%}
+\newcommand{\vDQLqwin}{59,2\%}
+\newcommand{\vDQLn}{2.500}
+\newcommand{\vDQLNdiff}{$+$0,001}
+\newcommand{\vDQLNlo}{-0,005}
+\newcommand{\vDQLNhi}{0,006}
+\newcommand{\vDQLNwin}{39,4\%}
+\newcommand{\vDQLNqwin}{60,4\%}
+\newcommand{\vDQLNn}{2.436}
+\newcommand{\vPQdiff}{$+$0,081}
+\newcommand{\vPQlo}{0,075}
+\newcommand{\vPQhi}{0,087}
+\newcommand{\vPQwin}{77,6\%}
+\newcommand{\vPQqwin}{22,2\%}
+\newcommand{\vPQn}{2.500}
+\newcommand{\vPQLdiff}{$+$0,048}
+\newcommand{\vPQLlo}{0,043}
+\newcommand{\vPQLhi}{0,055}
+\newcommand{\vPQLwin}{62,9\%}
+\newcommand{\vPQLqwin}{36,8\%}
+\newcommand{\vPQLn}{2.500}
+\newcommand{\vVarModel}{45\%}
+\newcommand{\vVarPage}{33\%}
+\newcommand{\vVarResid}{21\%}
+\newcommand{\vVarType}{0,08\%}
+\newcommand{\vVarDens}{0,04\%}
+\newcommand{\vVarRegion}{0,1\%}
+\newcommand{\vSpearman}{0,56}
+\newcommand{\vSpearmanRange}{0,38--0,96}
+\newcommand{\vTypeSpread}{0,02--0,04}
+\newcommand{\vModelRange}{0,36--0,78}
+\newcommand{\KWText}{Kruskal--Wallis chỉ có ý nghĩa ($p<0{,}05$) ở docTR (theo loại và mật độ), PP-OCRv5 (theo loại và mật độ), với $\eta^2\le$0,005 (hiệu ứng rất nhỏ).}
+\newcommand{\TrendText}{\emph{Con dấu} khó nhất (F1 trung bình 0,569, kém nhất ở 3/6 mô hình, CER trung vị cao nhất ở 4/6) dù gần như không che kín từ nào: có lẽ nó làm nhiễu nét chữ; \emph{Cháy trắng} dễ nhất (0,590). Mật độ 0,5\%$\to$2\% làm F1 giảm ở 5/6 mô hình (trung bình $-$0,011).}
+\newcommand{\PRText}{Precision $>$ Recall ở mọi mô hình}
+\newcommand{\RegionText}{Theo F1 gốc, vùng không chữ ngang hoặc \emph{cao} hơn ở 6/6 mô hình ($\Delta$F1 $-$0,002 đến $+$0,047), nhưng theo F1 nới lỏng 4/6 mô hình lại \emph{thấp} hơn (Tesseract, EasyOCR, Florence-2 và Qwen; $\Delta$F1\textsubscript{nl} $-$0,038 đến $+$0,021). Vậy \textbf{không có khác biệt nhất quán} giữa hai vùng: dấu của $\Delta$ phụ thuộc cách tách từ.}
+\newcommand{\vSkew}{2,6}
+\newcommand{\vSkewHalf}{88\%}
+\newcommand{\vSkewMax}{5,2}
+\newcommand{\vCid}{1,3\%}
+\newcommand{\vRevPages}{3}
+\newcommand{\vPapers}{2.035}
+\newcommand{\vCorrOCR}{0,67--0,85}
+\newcommand{\vCorrFlor}{0,04}
+\newcommand{\vCorrQwen}{0,18}
+\newcommand{\vCorrQwenTok}{0,28}
+\newcommand{\vOutContrib}{0,20}
+\newcommand{\vOutModel}{Qwen}
+\newcommand{\vOutContribOthers}{0,02--0,04}
+\newcommand{\vOutCER}{512}
+\newcommand{\vOutRef}{1}
+\newcommand{\vCERnoOutQwen}{0,439}
+\newcommand{\BangText}{ Ở 10 trang Qwen chỉ sinh chuỗi vô nghĩa (chủ yếu ``!'' = token 0), có lẽ do tràn số khi tính FP16 trên T4; bỏ các trang này, CER trung bình của Qwen là 0,439.}
+\newcommand{\KeyRank}{\textbf{PP-OCRv5} có F1 cao nhất (0,780, chỉ cần CPU); \textbf{Qwen} là VLM tốt nhất (0,699, cần GPU). Khi bỏ dấu câu/ký hiệu trước khi so từ (F1 nới lỏng), PP-OCRv5 vẫn dẫn đầu (0,836) nhưng docTR và Qwen gần ngang nhau (0,792 so với 0,787; Qwen tốt hơn trên 59\% số trang): \textbf{xếp hạng phụ thuộc cách tách từ}.}
+\newcommand{\QualHeadA}{vùng chữ, mực đen 0,5\%, 1.119 từ GT}
+\newcommand{\QualBodyA}{\textbf{GT:} 7 pute the cosmic shear power spectrum, and then changed the model \emph{verse in the box: multiscale simulations of cosmic structure''. We} parameters (that in their \ldots\par \textbf{Qwen 0,839 (bị cắt):} 7 Pute the cosmic shear power spectrum, and then changed the model parameters (that in their \ldots\par \textbf{Tesseract 0,228:} 7 \err{pect} \err{owt} \err{eran} \err{mt} \err{ie} \err{i} \err{oe} \err{oo} \err{tcl} \err{sit} \err{moleion} \err{pert} \err{tos)} in \err{exer} \ldots\par EasyOCR 0,137 \textbullet{} docTR 0,802 \textbullet{} PP-OCRv5 0,905 \textbullet{} Florence-2 0,258 (bị cắt).}
+\newcommand{\QualHeadB}{vùng chữ, Sim, 393 từ GT}
+\newcommand{\QualBodyB}{\textbf{GT:} \ldots{} q = 1/2, we obtain the \hidw{following} \hidw{result} after taking \hidw{into} account the necessary and sufficient conditions (3.53), (3.55), (3.56) \ldots\par \textbf{Qwen 0,758:} \ldots{} = 1/2, we obtain the \recw{following} \recw{result} after taking \recw{into} account the necessary and sufficient conditions \ldots\par \textbf{PP-OCRv5 0,777:} \ldots{} = 1/2, we obtain the \err{faoging} \err{t} after taking \err{i} account the necessary and sufficient conditions \ldots\par \emph{Chỉ Qwen tìm lại được 3/3 từ bị che kín; các mô hình khác: 0.}}
+\newcommand{\QualHeadC}{vùng không chữ, trang gần như toàn hình; GT chỉ có 28 từ chú thích}
+\newcommand{\QualBodyC}{\textbf{Qwen 0,982:} Figure 2: Simulation study. Computational time (top), adjusted Rand index (middle) and proportion of correct classifications \ldots\par \textbf{EasyOCR 0,525:} Figure Simulation study: Computational time (top). adjusted Rand index \err{(middlle)} \err{aud} \err{proportiou} of \err{COFFO('(} classifications (bottom) \ldots\par \textbf{Tesseract 0,000:} rỗng.\par docTR 0,397 \textbullet{} PP-OCRv5 0,709 \textbullet{} Florence-2 0,750. \emph{docTR và PP-OCRv5: recall 0,857/1,000 nhưng precision 0,258/0,549 vì đọc cả chữ trong hình (GT không có).}}
+\newcommand{\GpuPoints}{}
+\newcommand{\vQwenDoctrGpuRatio}{13}
+\newcommand{\vFmax}{0.90}
+\newcommand{\vQwenFlorRatio}{24}
+\newcommand{\vTLatTess}{1,29}
+\newcommand{\vTLatEasy}{2,43}
+\newcommand{\vTLatDoctr}{1,56}
+\newcommand{\vTLatPaddle}{0,36}
+\newcommand{\vTLatFlor}{4,01}
+\newcommand{\vTLatQwen}{53,86}
+\newcommand{\vTN}{100}
+\newcommand{\vTQwenPaddle}{149}
+\newcommand{\vTQwenFlor}{13}
+\newcommand{\vTGpuGain}{12--54}
+\newcommand{\vTFdiffOCR}{0,001}
+\newcommand{\vTFdiffVLM}{0,007}
+\newcommand{\vHidQwen}{33\%}
+\newcommand{\vHidOthers}{3\%}
+\newcommand{\vDoctrBox}{khung nghiêng}
+\newcommand{\vPaddleRec}{rec tiếng Anh}
+\newcommand{\vDeskew}{docTR và PP-OCRv5 xếp hộp sau khi xoay bù độ nghiêng của trang}
+\newcommand{\vFlorLoopNote}{Bộ dừng lặp (đoạn lặp $\ge$3 lần) được áp hậu kỳ lên output đã lưu của VLM (Florence-2 cắt 0 trang, Qwen cắt 85 trang), tương đương chạy trực tiếp vì giải mã tham lam, trừ thời gian. }
+\newcommand{\vLoopQwen}{, dừng khi lặp (hậu kỳ)}
+\newcommand{\vParDoctr}{44\,M}
+\newcommand{\vMBDoctr}{170\,MB}
+\newcommand{\vMBPaddle}{12\,MB}
+\newcommand{\vSkewScope}{}
+\newcommand{\QualCaption}{Ví dụ định tính. Trái: cả trang, \textcolor[HTML]{257DE0}{khung xanh} = vùng cắt, \textcolor[HTML]{D62828}{ô đỏ} = từ GT bị che mất. Giữa: ảnh cắt đúng đoạn trích. Phải: dự đoán kèm F1 cả trang; \hidw{gạch đỏ} = từ bị che kín, \recw{xanh} = từ bị che được khôi phục, \err{đỏ} = không có trong GT; \emph{nghiêng} trong GT = token của cột bên kia chen vào giữa câu.}

@@ -1,0 +1,50 @@
+{
+ "skew_pages": 2483,
+ "skew_abs_median": 2.602562202499806,
+ "skew_over_0p5_pct": 88.19975835682642,
+ "skew_over_2_pct": 60.249697946033024,
+ "skew_abs_max": 5.194428907734806,
+ "cid_pct": 1.3224319620265186,
+ "hidden_full_tokens": 12596,
+ "hidden_partial_tokens": 36,
+ "reversed_pages": 3,
+ "reversed_examples": [
+  {
+   "uid": "nontext/White_Whitener__1p0pct__104.tar_1507.01209.gz_ACM_MM_arxiv_22_ori",
+   "reversed_tokens": 14,
+   "tokens": 76,
+   "examples": [
+    "erusaem",
+    "erusaem",
+    "tesatad",
+    "snoitanibmoc",
+    "nwohs"
+   ]
+  },
+  {
+   "uid": "text/Black_Ink__1p0pct__1.tar_1801.00243.gz_Liu_Forbes_Anderson_arXiv_Dec2017_33_ori",
+   "reversed_tokens": 14,
+   "tokens": 154,
+   "examples": [
+    "seulav",
+    "detroper",
+    "noisserger",
+    "raenil",
+    "sdohtem"
+   ]
+  },
+  {
+   "uid": "text/Sim__11.tar_1801.04467.gz_T1_pointsources_15_ori",
+   "reversed_tokens": 12,
+   "tokens": 1195,
+   "examples": [
+    "secruos",
+    "tniop",
+    "htiw",
+    "dekram",
+    "hctam"
+   ]
+  }
+ ],
+ "papers": 2035
+}

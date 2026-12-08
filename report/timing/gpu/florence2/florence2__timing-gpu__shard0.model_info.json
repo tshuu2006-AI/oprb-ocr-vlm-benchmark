@@ -1,0 +1,17 @@
+{
+  "model": "florence2",
+  "family": "VLM",
+  "display": "Florence-2-base",
+  "resolution": "768x768",
+  "note": "DaViT encoder + BART-style decoder, '<OCR>' task prompt; 1024-token decoder limit.",
+  "load_sec": 40.8,
+  "device": "Tesla T4",
+  "peak_gpu_mem_gb": 0.61,
+  "torch": "2.11.0+cu130",
+  "hf_id": "florence-community/Florence-2-base",
+  "params_m": 231.4,
+  "weights_mb": 441.7,
+  "max_new_tokens": 1024,
+  "batch_size": 1,
+  "dtype": "torch.float16"
+}

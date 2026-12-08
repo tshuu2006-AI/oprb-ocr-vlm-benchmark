@@ -1,0 +1,5 @@
+lat f1 fam name
+1.289 0.5328 OCR {Tesseract 5 (LSTM)}
+2.430 0.3600 OCR {EasyOCR}
+1.564 0.7273 OCR {docTR}
+0.362 0.7798 OCR {PP-OCRv5 mobile}
